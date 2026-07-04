@@ -1,0 +1,866 @@
+{
+  "journals": [
+    {
+      "title": "haha",
+      "slug": "haha",
+      "date": "2026-07-03",
+      "year": 2026,
+      "location_name": "kaka",
+      "entry_type": "photo",
+      "intro": "yaya",
+      "cover_image": "images/haha/05-dji-0201.jpg",
+      "tags": [],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/haha/06-dji-0203.jpg"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/haha/05-dji-0201.jpg"
+            },
+            {
+              "src": "images/haha/04-dji-0200.jpg"
+            }
+          ]
+        },
+        {
+          "type": "image_single",
+          "src": "images/haha/07-dji-0216.jpg"
+        }
+      ]
+    },
+    {
+      "title": "hello",
+      "slug": "hello",
+      "date": "2026-07-03",
+      "year": 2026,
+      "entry_type": "photo",
+      "intro": "its me",
+      "cover_image": "images/hello/02-dscf0801.jpg",
+      "tags": [],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/hello/01-dscf0806.jpg"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/hello/02-dscf0801.jpg"
+            },
+            {
+              "src": "images/hello/03-dscf0802.jpg"
+            }
+          ]
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/hello/04-dscf0805.jpg",
+              "crop": {
+                "zoom": 1.1,
+                "offsetX": 0,
+                "offsetY": 0
+              }
+            },
+            {
+              "src": "images/hello/05-dscf0808.jpg",
+              "crop": {
+                "zoom": 1.1,
+                "offsetX": 0,
+                "offsetY": 0
+              }
+            },
+            {
+              "src": "images/hello/06-dscf0807.jpg"
+            }
+          ]
+        },
+        {
+          "type": "image_single",
+          "src": "images/hello/07-dscf0810.jpg",
+          "crop": {
+            "zoom": 1.1,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hey",
+      "slug": "hey",
+      "date": "2026-07-03",
+      "year": 2026,
+      "entry_type": "photo",
+      "intro": "its me dude whats up with you",
+      "cover_image": "images/hey/03-screenshot-2025-10-19-at-19-11-18.png",
+      "tags": [],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/hey/03-screenshot-2025-10-19-at-19-11-18.png"
+            },
+            {
+              "src": "images/hey/04-screenshot-2025-10-19-at-19-11-13.png"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "anliyor"
+        },
+        {
+          "type": "text_note_short",
+          "text": "anlamiyor"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/hey/05-screenshot-2025-10-19-at-19-11-30.png"
+            },
+            {
+              "src": "images/hey/06-screenshot-2025-10-21-at-17-19-58.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ENTRY",
+      "slug": "entry",
+      "date": "2026-07-01",
+      "year": 2026,
+      "location_name": "jlklh",
+      "entry_type": "mixed",
+      "intro": "khlkhl",
+      "cover_image": "images/entry/01-dji-0189-2.jpg",
+      "tags": [
+        "lkjhlhl"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/entry/01-dji-0189-2.jpg"
+            },
+            {
+              "src": "images/entry/02-dji-0183.jpg"
+            },
+            {
+              "src": "images/entry/03-dji-0189.jpg"
+            }
+          ]
+        },
+        {
+          "type": "image_single",
+          "src": "images/entry/04-dji-0200.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Madrasa realness",
+      "slug": "madrasa-realness",
+      "date": "2026-07-01",
+      "year": 2026,
+      "location_name": "Planet Earth",
+      "entry_type": "photo",
+      "intro": "Morrocco or Spain, what's the difference",
+      "cover_image": "images/madrasa-realness/02-dscf2889.jpg",
+      "tags": [
+        "madrasa",
+        "endulus"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/madrasa-realness/01-dscf2909.jpg",
+          "crop": {
+            "zoom": 1.53,
+            "offsetX": -15,
+            "offsetY": -70
+          }
+        },
+        {
+          "type": "text_note_short",
+          "text": "It was very crowded but it was worth it!"
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/madrasa-realness/02-dscf2889.jpg"
+            },
+            {
+              "src": "images/madrasa-realness/03-dscf2894.jpg"
+            },
+            {
+              "src": "images/madrasa-realness/04-dscf2895.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "I loved the patterns, colors and seramics, if i have my own house one day, I would like to have this pattern somewhere "
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/madrasa-realness/05-dscf2898.jpg"
+            },
+            {
+              "src": "images/madrasa-realness/06-dscf2915.jpg"
+            }
+          ]
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/madrasa-realness/07-dscf2939.jpg"
+            },
+            {
+              "src": "images/madrasa-realness/08-dscf2932.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "Type your note here..."
+        }
+      ]
+    },
+    {
+      "title": "hello it is me",
+      "slug": "hello-it-is-me",
+      "date": "2026-07-01",
+      "year": 2026,
+      "location_name": "planet neptun",
+      "entry_type": "photo",
+      "intro": "are you there for me",
+      "cover_image": "images/hello-it-is-me/02-dscf2895.jpg",
+      "tags": [
+        "mars",
+        "venus",
+        "sun"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/hello-it-is-me/01-dscf2896.jpg"
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/hello-it-is-me/02-dscf2895.jpg"
+            },
+            {
+              "src": "images/hello-it-is-me/03-dscf2890.jpg"
+            },
+            {
+              "src": "images/hello-it-is-me/04-dscf2889.jpg",
+              "crop": {
+                "zoom": 1.83,
+                "offsetX": 1,
+                "offsetY": 19
+              }
+            }
+          ]
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/hello-it-is-me/05-dscf2897.jpg"
+            },
+            {
+              "src": "images/hello-it-is-me/06-dscf2894.jpg",
+              "crop": {
+                "zoom": 1.3,
+                "offsetX": 0,
+                "offsetY": 31
+              }
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "Many nice pictures to look at no?"
+        },
+        {
+          "type": "image_single",
+          "src": "images/hello-it-is-me/07-dscf2909.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Rain after six",
+      "slug": "rain-after-six",
+      "date": "2026-07-01",
+      "year": 2026,
+      "location_name": "Rotterdam",
+      "entry_type": "mixed",
+      "intro": "A short walk after rain. A few windows, wet pavement, and the last of the light.",
+      "cover_image": "images/rain-after-six/02-sample-3.jpg",
+      "tags": [
+        "walk",
+        "rain",
+        "evening",
+        "rotterdam"
+      ],
+      "duration": "03:42",
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "video_embed",
+          "provider": "vimeo",
+          "id": "76979871"
+        },
+        {
+          "type": "image_single",
+          "src": "images/rain-after-six/01-sample-2.jpg"
+        },
+        {
+          "type": "text_note_short",
+          "text": "Everything quieter for an hour, the way it gets just after rain."
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/rain-after-six/02-sample-3.jpg"
+            },
+            {
+              "src": "images/rain-after-six/03-sample-4.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "jgkj",
+      "slug": "jgkj",
+      "date": "2026-07-01",
+      "year": 2026,
+      "location_name": "kjgkgk",
+      "entry_type": "photo",
+      "intro": "kjgkgk",
+      "cover_image": "images/jgkj/02-screenshot-2026-05-26-at-10-46-21.png",
+      "tags": [
+        "kjgkg"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/jgkj/01-screenshot-2026-05-26-at-09-54-47.png"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/jgkj/02-screenshot-2026-05-26-at-10-46-21.png"
+            },
+            {
+              "src": "images/jgkj/03-screenshot-2026-05-26-at-15-13-40.png"
+            }
+          ]
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/jgkj/04-screenshot-2026-05-26-at-23-20-30.png"
+            },
+            {
+              "src": "images/jgkj/05-screenshot-2026-05-27-at-11-26-06.png"
+            },
+            {
+              "src": "images/jgkj/06-screenshot-2026-05-27-at-13-13-45.png"
+            }
+          ]
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/jgkj/07-screenshot-2026-06-01-at-14-35-04.png"
+            },
+            {
+              "src": "images/jgkj/08-screenshot-2026-06-01-at-11-14-20.png"
+            },
+            {
+              "src": "images/jgkj/09-screenshot-2026-06-01-at-14-35-10.png"
+            }
+          ]
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/jgkj/10-screenshot-2026-06-01-at-14-35-20.png"
+            },
+            {
+              "src": "images/jgkj/11-screenshot-2026-06-01-at-14-35-31.png"
+            },
+            {
+              "src": "images/jgkj/12-screenshot-2026-06-01-at-14-35-37.png"
+            }
+          ]
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/jgkj/13-screenshot-2026-06-01-at-15-07-03.png"
+            },
+            {
+              "src": "images/jgkj/14-screenshot-2026-06-01-at-15-07-09.png"
+            },
+            {
+              "src": "images/jgkj/15-screenshot-2026-06-01-at-15-07-17.png"
+            }
+          ]
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/jgkj/16-screenshot-2026-06-01-at-15-07-22.png"
+            },
+            {
+              "src": "images/jgkj/17-screenshot-2026-06-01-at-15-07-30.png"
+            },
+            {
+              "src": "images/jgkj/18-screenshot-2026-06-02-at-10-28-26.png"
+            }
+          ]
+        },
+        {
+          "type": "image_single",
+          "src": "images/jgkj/19-screenshot-2026-06-02-at-14-53-36.png"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/jgkj/20-screenshot-2026-06-03-at-13-18-36.png"
+            },
+            {
+              "src": "images/jgkj/21-screenshot-2026-06-03-at-13-19-25.png"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "yaziyorum ve koyuyorum "
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/jgkj/22-screenshot-2026-06-03-at-13-24-38.png"
+            },
+            {
+              "src": "images/jgkj/23-screenshot-2026-06-03-at-13-25-20.png"
+            },
+            {
+              "src": "images/jgkj/24-screenshot-2026-06-03-at-13-27-12.png"
+            }
+          ]
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/jgkj/25-screenshot-2026-06-03-at-13-30-23.png"
+            },
+            {
+              "src": "images/jgkj/26-screenshot-2026-06-03-at-13-30-58.png"
+            },
+            {
+              "src": "images/jgkj/27-screenshot-2026-06-04-at-11-13-04.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ihkh",
+      "slug": "ihkh",
+      "date": "2026-07-01",
+      "year": 2026,
+      "location_name": "lkhklhkl",
+      "entry_type": "photo",
+      "intro": "khlkhlh",
+      "cover_image": "images/ihkh/02-screenshot-2026-06-23-at-15-46-33.png",
+      "tags": [
+        "lkhlhlkh"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "text_note_short",
+          "text": "deniyorum"
+        },
+        {
+          "type": "image_single",
+          "src": "images/ihkh/01-entitlements-overview-end-users-tokens.png"
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/ihkh/02-screenshot-2026-06-23-at-15-46-33.png"
+            },
+            {
+              "src": "images/ihkh/03-screenshot-2026-06-23-at-15-38-29.png"
+            },
+            {
+              "src": "images/ihkh/04-screenshot-2026-06-23-at-10-32-17.png"
+            }
+          ]
+        },
+        {
+          "type": "image_single",
+          "src": "images/ihkh/05-screenshot-2026-06-29-at-15-15-22.png"
+        }
+      ]
+    },
+    {
+      "title": "Morning commute",
+      "slug": "morning-commute",
+      "date": "2026-06-30",
+      "year": 2026,
+      "location_name": "Rotterdam",
+      "entry_type": "photo",
+      "intro": "Same route every morning. Different light every time.",
+      "cover_image": "images/a-tryout-for-the-first-time/01-dscf0064.jpg",
+      "cover_aspect_ratio": "4:3",
+      "tags": [
+        "walk",
+        "morning",
+        "rotterdam"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/a-tryout-for-the-first-time/01-dscf0064.jpg",
+          "caption": "7:20am, empty platform"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/a-tryout-for-the-first-time/11-dscf0118.jpg"
+            },
+            {
+              "src": "images/a-tryout-for-the-first-time/14-dscf0142.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "The quiet half-hour before the rush."
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/a-tryout-for-the-first-time/20-dscf0178.jpg"
+            },
+            {
+              "src": "images/a-tryout-for-the-first-time/23-dscf0200.jpg"
+            },
+            {
+              "src": "images/a-tryout-for-the-first-time/26-dscf0214.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Saturday in the park",
+      "slug": "saturday-in-the-park",
+      "date": "2026-06-29",
+      "year": 2026,
+      "location_name": "Rotterdam",
+      "entry_type": "photo",
+      "intro": "No agenda, just walking. Four hours that felt like twenty minutes.",
+      "cover_image": "images/wow/01-dscf0350.jpg",
+      "cover_aspect_ratio": "3:4",
+      "tags": [
+        "walk",
+        "weekend"
+      ],
+      "featured": true,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "gallery_grid",
+          "images": [
+            {
+              "src": "images/wow/01-dscf0350.jpg"
+            },
+            {
+              "src": "images/wow/05-dscf0355.jpg"
+            },
+            {
+              "src": "images/wow/08-dscf0363.jpg"
+            },
+            {
+              "src": "images/wow/12-dscf0373.jpg"
+            },
+            {
+              "src": "images/wow/15-dscf0378.jpg"
+            },
+            {
+              "src": "images/wow/19-dscf0387.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "Watched two kids try to teach a dog frisbee. The dog won."
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/wow/22-dscf0398.jpg"
+            },
+            {
+              "src": "images/wow/26-dscf0414.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Late spring color",
+      "slug": "late-spring-color",
+      "date": "2026-06-27",
+      "year": 2026,
+      "location_name": "Osaka",
+      "entry_type": "photo",
+      "intro": "Last days of spring before everything burns green in summer.",
+      "cover_image": "images/insert-test/01-ins-a.jpg",
+      "cover_aspect_ratio": "1:1",
+      "tags": [
+        "osaka",
+        "spring",
+        "color"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/insert-test/01-ins-a.jpg"
+            },
+            {
+              "src": "images/insert-test/02-ins-b.jpg"
+            },
+            {
+              "src": "images/insert-test/03-ins-c.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "Pink and orange everywhere. Every corner felt deliberate."
+        },
+        {
+          "type": "image_single",
+          "src": "images/insert-test/04-dscf0355.jpg",
+          "caption": "Storefront that's been here forty years"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/insert-test/06-dscf0357.jpg"
+            },
+            {
+              "src": "images/insert-test/07-dscf0363.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "After the rain",
+      "slug": "after-the-rain",
+      "date": "2026-06-26",
+      "year": 2026,
+      "location_name": "Rotterdam",
+      "entry_type": "mixed",
+      "intro": "Quick walk after an hour of hard rain. Everything reflective, everyone gone.",
+      "cover_image": "images/rain-after-six/01-sample-1.jpg",
+      "cover_aspect_ratio": "4:3",
+      "tags": [
+        "walk",
+        "rain",
+        "evening",
+        "rotterdam"
+      ],
+      "duration": "03:42",
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/rain-after-six/01-sample-1.jpg"
+            },
+            {
+              "src": "images/rain-after-six/02-sample-2.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "The city resets after rain. Quieter. Slower. Better."
+        },
+        {
+          "type": "video_embed",
+          "provider": "vimeo",
+          "id": "76979871"
+        },
+        {
+          "type": "text_note_short",
+          "text": "Stayed out until dark. No particular reason."
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/rain-after-six/03-sample-3.jpg"
+            },
+            {
+              "src": "images/rain-after-six/04-sample-4.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Osaka, December",
+      "slug": "osaka-december",
+      "date": "2026-06-25",
+      "year": 2026,
+      "location_name": "Osaka",
+      "country": "Japan",
+      "entry_type": "photo",
+      "intro": "First trip back in three years. Cold mornings, warm afternoons, neon every night.",
+      "cover_image": "images/a-tryout-for-the-first-time/16-dscf0157.jpg",
+      "cover_aspect_ratio": "4:3",
+      "tags": [
+        "osaka",
+        "travel",
+        "winter"
+      ],
+      "featured": true,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/a-tryout-for-the-first-time/16-dscf0157.jpg",
+          "caption": "Dotonbori at dusk"
+        },
+        {
+          "type": "text_note_short",
+          "text": "Forgot how much walking you do here. Fifteen thousand steps before lunch."
+        },
+        {
+          "type": "image_offset_pair",
+          "large": "images/a-tryout-for-the-first-time/24-dscf0208.jpg",
+          "small": "images/a-tryout-for-the-first-time/28-dscf0223.jpg"
+        },
+        {
+          "type": "image_single",
+          "src": "images/a-tryout-for-the-first-time/32-dscf0236.jpg",
+          "caption": "Night streets"
+        },
+        {
+          "type": "image_detail_grid",
+          "images": [
+            {
+              "src": "images/a-tryout-for-the-first-time/09-dscf0111.jpg"
+            },
+            {
+              "src": "images/a-tryout-for-the-first-time/12-dscf0136.jpg"
+            },
+            {
+              "src": "images/a-tryout-for-the-first-time/18-dscf0171.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "Every neighborhood has its own logic. Takes a few days to figure out where you actually are."
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/a-tryout-for-the-first-time/21-dscf0187.jpg"
+            },
+            {
+              "src": "images/a-tryout-for-the-first-time/34-dscf0248.jpg"
+            },
+            {
+              "src": "images/a-tryout-for-the-first-time/36-dscf0254.jpg"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "films": [
+    {
+      "title": "Slow afternoon",
+      "slug": "slow-afternoon",
+      "date": "2026-06-28",
+      "year": 2026,
+      "location_name": "Rotterdam",
+      "intro": "Nothing happens, then light changes, then nothing again.",
+      "poster_image": "images/rain-after-six/01-sample-1.jpg",
+      "duration": "04:12",
+      "featured": true,
+      "published": true,
+      "video_url": "https://vimeo.com/76979871"
+    }
+  ]
+}

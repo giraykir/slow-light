@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Step 2 Prototype — Arrange & Edit</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #F7F4F0;
+      --panel-bg: #fff;
+      --border: #E3DDD3;
+      --ink: #242424;
+      --ink-soft: #5c574f;
+      --ink-muted: #948d82;
+      --coral: #E86A4A;
+      --hover-overlay: rgba(0, 0, 0, 0.03);
+      --control-bg: rgba(255, 255, 255, 0.92);
+      --control-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Three-Panel Layout */
+    .studio-container {
+      display: grid;
+      grid-template-columns: 280px 1fr 300px;
+      height: 100vh;
+      gap: 0;
+    }
+
+    /* Left Panel - Content Library */
+    .library-panel {
+      background: var(--panel-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 1.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+    }
+
+    .library-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .library-item {
+      margin-bottom: 0.75rem;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: grab;
+      transition: opacity 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .library-item:hover {
+      opacity: 0.7;
+    }
+
+    .library-item.dragging {
+      opacity: 0.4;
+      cursor: grabbing;
+    }
+
+    .library-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .library-item.text-card {
+      background: var(--hover-overlay);
+      padding: 1rem;
+      border: 1px solid var(--border);
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .add-content-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--coral);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: opacity 0.2s;
+    }
+
+    .add-content-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Center Panel - Live Preview */
+    .preview-panel {
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 3rem 2rem;
+    }
+
+    .preview-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .entry-header {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .entry-header h1 {
+      font-family: Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+
+    .entry-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Frame Container */
+    .frames-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Frame - Base */
+    .frame {
+      position: relative;
+      background: white;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .frame.dragging {
+      opacity: 0.5;
+      border-color: var(--coral);
+    }
+
+    .frame.drag-over {
+      border-color: var(--coral);
+      border-style: dashed;
+    }
+
+    .frame:hover {
+      border-color: var(--border);
+    }
+
+    .frame.editing {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(232, 106, 74, 0.1);
+    }
+
+    /* Frame Image */
+    .frame-image {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .frame-image[data-ratio="4:3"] {
+      aspect-ratio: 4 / 3;
+    }
+
+    .frame-image[data-ratio="1:1"] {
+      aspect-ratio: 1 / 1;
+    }
+
+    .frame-image[data-ratio="3:4"] {
+      aspect-ratio: 3 / 4;
+    }
+
+    .frame-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .frame-image.crop-mode {
+      cursor: move;
+    }
+
+    .frame-image.crop-mode img {
+      cursor: move;
+    }
+
+    /* Frame Controls - Hidden by default */
+    .frame-controls {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 10;
+    }
+
+    .frame:hover .frame-controls {
+      opacity: 1;
+    }
+
+    .frame.editing .frame-controls {
+      opacity: 1;
+    }
+
+    .control-btn {
+      width: 32px;
+      height: 32px;
+      background: var(--control-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--control-shadow);
+    }
+
+    .control-btn:hover {
+      background: white;
+      border-color: var(--coral);
+    }
+
+    .control-btn.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: white;
+    }
+
+    /* Aspect Ratio Picker */
+    .aspect-picker {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 10;
+    }
+
+    .frame:hover .aspect-picker {
+      opacity: 1;
+    }
+
+    .aspect-btn {
+      width: 40px;
+      height: 40px;
+      background: var(--control-bg);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--control-shadow);
+      font-size: 1.2rem;
+    }
+
+    .aspect-btn:hover {
+      background: white;
+      border-color: var(--coral);
+    }
+
+    .aspect-btn.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: white;
+    }
+
+    /* Drag Handle */
+    .drag-handle {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      width: 32px;
+      height: 32px;
+      background: var(--control-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      opacity: 0;
+      transition: opacity 0.2s;
+      box-shadow: var(--control-shadow);
+      z-index: 10;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    .frame:hover .drag-handle {
+      opacity: 1;
+    }
+
+    /* Crop Controls */
+    .crop-controls {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--control-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 0.5rem 1rem;
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--control-shadow);
+      z-index: 20;
+    }
+
+    .frame.editing .crop-controls {
+      display: flex;
+    }
+
+    .crop-controls label {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .crop-controls input[type="range"] {
+      width: 120px;
+    }
+
+    .crop-controls button {
+      background: var(--coral);
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .crop-controls button:hover {
+      opacity: 0.9;
+    }
+
+    /* Text Frame */
+    .frame-text {
+      padding: 2rem;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      cursor: text;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .frame-text:hover {
+      background: var(--hover-overlay);
+    }
+
+    .frame-text.editing {
+      outline: none;
+      background: white;
+    }
+
+    /* Right Panel - Publishing */
+    .publish-panel {
+      background: var(--panel-bg);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .publish-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 1rem;
+    }
+
+    .metadata-section {
+      margin-bottom: 2rem;
+    }
+
+    .metadata-section h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      margin-bottom: 0.75rem;
+    }
+
+    .metadata-field {
+      margin-bottom: 1rem;
+    }
+
+    .metadata-field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metadata-field input {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .aspect-guide {
+      background: var(--hover-overlay);
+      padding: 1rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .aspect-guide strong {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .publish-actions {
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .publish-btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .publish-btn.primary {
+      background: var(--coral);
+      color: white;
+    }
+
+    .publish-btn.secondary {
+      background: var(--hover-overlay);
+      color: var(--ink-soft);
+      border: 1px solid var(--border);
+    }
+
+    .publish-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Add Text Insert Points */
+    .insert-point {
+      height: 2px;
+      background: transparent;
+      position: relative;
+      margin: 0.5rem 0;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .insert-point:hover {
+      opacity: 1;
+    }
+
+    .insert-point::before {
+      content: "+ Add Text";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--coral);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .insert-point:hover::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    /* Status Bar */
+    .status-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--panel-bg);
+      border-top: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      z-index: 100;
+    }
+
+    .status-left {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="studio-container">
+
+    <!-- LEFT PANEL: Content Library -->
+    <div class="library-panel">
+      <div class="panel-header">
+        <h2>Content Library</h2>
+      </div>
+      <div class="library-content">
+        <!-- Sample library items -->
+        <div class="library-item" draggable="true" data-type="image">
+          <img src="images/a-tryout-for-the-first-time/16-dscf0157.jpg" alt="">
+        </div>
+        <div class="library-item" draggable="true" data-type="image">
+          <img src="images/a-tryout-for-the-first-time/24-dscf0208.jpg" alt="">
+        </div>
+        <div class="library-item" draggable="true" data-type="image">
+          <img src="images/a-tryout-for-the-first-time/28-dscf0223.jpg" alt="">
+        </div>
+        <div class="library-item text-card" draggable="true" data-type="text">
+          "Forgot how much walking..."
+        </div>
+        <div class="library-item" draggable="true" data-type="image">
+          <img src="images/a-tryout-for-the-first-time/09-dscf0111.jpg" alt="">
+        </div>
+        <button class="add-content-btn">+ Add Images</button>
+      </div>
+    </div>
+
+    <!-- CENTER PANEL: Live Preview -->
+    <div class="preview-panel">
+      <div class="preview-content">
+
+        <div class="entry-header">
+          <h1>Osaka, December</h1>
+          <p class="entry-meta">25 June 2026 · Osaka, Japan</p>
+        </div>
+
+        <div class="frames-flow">
+
+          <!-- Frame 1: Image 4:3 -->
+          <div class="frame" draggable="true" data-frame-id="1">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn active" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="4:3">
+              <img src="images/a-tryout-for-the-first-time/16-dscf0157.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 2: Text -->
+          <div class="frame" draggable="true" data-frame-id="2">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="frame-text" contenteditable="true">
+              Forgot how much walking you do here. Fifteen thousand steps before lunch.
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 3: Image 4:3 -->
+          <div class="frame" draggable="true" data-frame-id="3">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn active" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="4:3">
+              <img src="images/a-tryout-for-the-first-time/24-dscf0208.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 4: Image 3:4 -->
+          <div class="frame" draggable="true" data-frame-id="4">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn active" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="3:4">
+              <img src="images/a-tryout-for-the-first-time/28-dscf0223.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 5: Image 4:3 -->
+          <div class="frame" draggable="true" data-frame-id="5">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn active" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="4:3">
+              <img src="images/a-tryout-for-the-first-time/32-dscf0236.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 6: Image 1:1 -->
+          <div class="frame" draggable="true" data-frame-id="6">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn active" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="1:1">
+              <img src="images/a-tryout-for-the-first-time/09-dscf0111.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 7: Image 1:1 -->
+          <div class="frame" draggable="true" data-frame-id="7">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn active" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="1:1">
+              <img src="images/a-tryout-for-the-first-time/12-dscf0136.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 8: Image 1:1 -->
+          <div class="frame" draggable="true" data-frame-id="8">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn active" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="1:1">
+              <img src="images/a-tryout-for-the-first-time/18-dscf0171.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 9: Text -->
+          <div class="frame" draggable="true" data-frame-id="9">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="frame-text" contenteditable="true">
+              Every neighborhood has its own logic. Takes a few days to figure out where you actually are.
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 10: Image 4:3 -->
+          <div class="frame" draggable="true" data-frame-id="10">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn active" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="4:3">
+              <img src="images/a-tryout-for-the-first-time/21-dscf0187.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 11: Image 4:3 -->
+          <div class="frame" draggable="true" data-frame-id="11">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn active" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="4:3">
+              <img src="images/a-tryout-for-the-first-time/34-dscf0248.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+          <!-- Frame 12: Image 4:3 -->
+          <div class="frame" draggable="true" data-frame-id="12">
+            <div class="drag-handle">⋮⋮</div>
+            <div class="frame-controls">
+              <div class="control-btn adjust-crop-btn" title="Adjust Crop">✂️</div>
+              <div class="control-btn delete-btn" title="Delete">×</div>
+            </div>
+            <div class="aspect-picker">
+              <div class="aspect-btn" data-ratio="1:1" title="Square">□</div>
+              <div class="aspect-btn active" data-ratio="4:3" title="Landscape">▭</div>
+              <div class="aspect-btn" data-ratio="3:4" title="Portrait">▯</div>
+            </div>
+            <div class="frame-image" data-ratio="4:3">
+              <img src="images/a-tryout-for-the-first-time/36-dscf0254.jpg" alt="" draggable="false">
+            </div>
+            <div class="crop-controls">
+              <label>Zoom</label>
+              <input type="range" min="100" max="200" value="100">
+              <button class="done-crop-btn">✓ Done</button>
+            </div>
+          </div>
+
+          <div class="insert-point"></div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: Publishing -->
+    <div class="publish-panel">
+      <div class="panel-header">
+        <h2>Publishing</h2>
+      </div>
+      <div class="publish-content">
+
+        <div class="metadata-section">
+          <h3>Metadata</h3>
+          <div class="metadata-field">
+            <label>Title</label>
+            <input type="text" value="Osaka, December" readonly>
+          </div>
+          <div class="metadata-field">
+            <label>Location</label>
+            <input type="text" value="Osaka, Japan" readonly>
+          </div>
+          <div class="metadata-field">
+            <label>Date</label>
+            <input type="text" value="2026-06-25" readonly>
+          </div>
+        </div>
+
+        <div class="metadata-section">
+          <h3>Aspect Ratios</h3>
+          <div class="aspect-guide">
+            <strong>□ 1:1 Square</strong>
+            Detail shots, close-ups, balanced compositions
+            <br><br>
+            <strong>▭ 4:3 Landscape</strong>
+            Standard horizontal photos (default)
+            <br><br>
+            <strong>▯ 3:4 Portrait</strong>
+            Vertical shots, people, tall subjects
+          </div>
+        </div>
+
+      </div>
+      <div class="publish-actions">
+        <button class="publish-btn primary">Publish</button>
+        <button class="publish-btn secondary">Save Draft</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="status-left">
+      <div class="status-item">
+        <span>12 frames</span>
+      </div>
+      <div class="status-item">
+        <span>Auto-saved 2s ago</span>
+      </div>
+    </div>
+    <div class="status-right">
+      <span>Step 2: Arrange & Edit</span>
+    </div>
+  </div>
+
+  <script>
+    // Aspect Ratio Switching
+    document.querySelectorAll('.aspect-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const frame = btn.closest('.frame');
+        const frameImage = frame.querySelector('.frame-image');
+        const newRatio = btn.dataset.ratio;
+
+        // Update active state
+        frame.querySelectorAll('.aspect-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Update frame ratio
+        frameImage.dataset.ratio = newRatio;
+      });
+    });
+
+    // Crop Mode Toggle
+    document.querySelectorAll('.adjust-crop-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const frame = btn.closest('.frame');
+        const frameImage = frame.querySelector('.frame-image');
+
+        frame.classList.add('editing');
+        frameImage.classList.add('crop-mode');
+      });
+    });
+
+    // Done Crop
+    document.querySelectorAll('.done-crop-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const frame = btn.closest('.frame');
+        const frameImage = frame.querySelector('.frame-image');
+
+        frame.classList.remove('editing');
+        frameImage.classList.remove('crop-mode');
+      });
+    });
+
+    // Zoom slider interaction
+    document.querySelectorAll('.crop-controls input[type="range"]').forEach(slider => {
+      slider.addEventListener('input', (e) => {
+        const frame = slider.closest('.frame');
+        const img = frame.querySelector('.frame-image img');
+        const zoomValue = e.target.value / 100;
+        img.style.transform = `scale(${zoomValue})`;
+      });
+    });
+
+    // Pan image in crop mode
+    document.querySelectorAll('.frame-image').forEach(frameImage => {
+      let isPanning = false;
+      let startX, startY, translateX = 0, translateY = 0;
+
+      frameImage.addEventListener('mousedown', (e) => {
+        if (!frameImage.classList.contains('crop-mode')) return;
+        isPanning = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+        frameImage.style.cursor = 'grabbing';
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!isPanning) return;
+        translateX = e.clientX - startX;
+        translateY = e.clientY - startY;
+        const img = frameImage.querySelector('img');
+        const currentScale = img.style.transform.match(/scale\(([\d.]+)\)/);
+        const scale = currentScale ? currentScale[1] : 1;
+        img.style.transform = `scale(${scale}) translate(${translateX}px, ${translateY}px)`;
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (!isPanning) return;
+        isPanning = false;
+        frameImage.style.cursor = 'move';
+      });
+    });
+
+    // Delete frame
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const frame = btn.closest('.frame');
+        if (confirm('Delete this frame?')) {
+          frame.remove();
+          updateFrameCount();
+        }
+      });
+    });
+
+    // Text frame editing
+    document.querySelectorAll('.frame-text').forEach(textFrame => {
+      textFrame.addEventListener('focus', () => {
+        textFrame.closest('.frame').classList.add('editing');
+      });
+
+      textFrame.addEventListener('blur', () => {
+        textFrame.closest('.frame').classList.remove('editing');
+      });
+    });
+
+    // Drag and drop reordering
+    let draggedFrame = null;
+
+    document.querySelectorAll('.frame').forEach(frame => {
+      frame.addEventListener('dragstart', (e) => {
+        draggedFrame = frame;
+        frame.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+
+      frame.addEventListener('dragend', () => {
+        frame.classList.remove('dragging');
+      });
+
+      frame.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+
+        if (draggedFrame && draggedFrame !== frame) {
+          frame.classList.add('drag-over');
+        }
+      });
+
+      frame.addEventListener('dragleave', () => {
+        frame.classList.remove('drag-over');
+      });
+
+      frame.addEventListener('drop', (e) => {
+        e.preventDefault();
+        frame.classList.remove('drag-over');
+
+        if (draggedFrame && draggedFrame !== frame) {
+          const framesFlow = frame.parentElement;
+          const allFrames = [...framesFlow.querySelectorAll('.frame')];
+          const draggedIndex = allFrames.indexOf(draggedFrame);
+          const targetIndex = allFrames.indexOf(frame);
+
+          if (draggedIndex < targetIndex) {
+            frame.after(draggedFrame);
+          } else {
+            frame.before(draggedFrame);
+          }
+        }
+      });
+    });
+
+    // Insert text blocks
+    document.querySelectorAll('.insert-point').forEach(point => {
+      point.addEventListener('click', () => {
+        const newTextFrame = document.createElement('div');
+        newTextFrame.className = 'frame';
+        newTextFrame.draggable = true;
+        newTextFrame.innerHTML = `
+          <div class="drag-handle">⋮⋮</div>
+          <div class="frame-controls">
+            <div class="control-btn delete-btn" title="Delete">×</div>
+          </div>
+          <div class="frame-text" contenteditable="true">
+            Type your note here...
+          </div>
+        `;
+
+        point.after(newTextFrame);
+        const textArea = newTextFrame.querySelector('.frame-text');
+        textArea.focus();
+        updateFrameCount();
+      });
+    });
+
+    // Update frame count
+    function updateFrameCount() {
+      const count = document.querySelectorAll('.frame').length;
+      document.querySelector('.status-item span').textContent = `${count} frames`;
+    }
+
+    // Auto-save simulation
+    let autoSaveTimer;
+    function simulateAutoSave() {
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        const statusText = document.querySelectorAll('.status-item')[1].querySelector('span');
+        statusText.textContent = 'Auto-saved just now';
+      }, 2000);
+    }
+
+    // Trigger auto-save on any change
+    document.addEventListener('input', simulateAutoSave);
+    document.addEventListener('click', simulateAutoSave);
+  </script>
+
+</body>
+</html>

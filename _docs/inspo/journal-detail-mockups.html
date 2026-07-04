@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal Detail Layout Mockups</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      background: #F7F4F0;
+      color: #242424;
+      padding: 3rem 2rem;
+      line-height: 1.6;
+    }
+
+    .header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      color: #5c574f;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .version-container {
+      max-width: 1200px;
+      margin: 0 auto 6rem;
+      background: #fff;
+      border: 1px solid #E3DDD3;
+      padding: 3rem 2rem;
+    }
+
+    .version-header {
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #E3DDD3;
+    }
+
+    .version-header h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #E86A4A;
+    }
+
+    .version-header p {
+      color: #5c574f;
+      font-size: 1rem;
+    }
+
+    /* Journal Entry Styles */
+    .entry-head {
+      margin-bottom: 3rem;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .entry-title {
+      font-family: 'Georgia', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.015em;
+    }
+
+    .entry-meta {
+      font-size: 0.85rem;
+      color: #948d82;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .entry-intro {
+      font-family: 'Georgia', serif;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      color: #242424;
+      font-weight: 300;
+    }
+
+    /* Media Blocks */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Hero Image - Full Width */
+    .block-hero {
+      width: 100%;
+      margin-inline: -2rem;
+      width: calc(100% + 4rem);
+    }
+
+    .block-hero img {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Detail Grid - Square Crops */
+    .block-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .block-detail-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .block-detail-grid .cell {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .block-detail-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Triptych */
+    .block-triptych {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .block-triptych {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .block-triptych .cell {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .block-triptych img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Offset Pair - Large + Small */
+    .block-offset {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .block-offset {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .block-offset .large {
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+    }
+
+    .block-offset .small {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+
+    .block-offset img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Mixed Grid - Magazine Style */
+    .block-magazine {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .block-magazine {
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: auto auto;
+      }
+
+      .block-magazine .hero {
+        grid-row: span 2;
+      }
+    }
+
+    .block-magazine .hero {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+
+    .block-magazine .detail {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .block-magazine img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Text Note */
+    .block-text {
+      font-family: 'Georgia', serif;
+      font-size: 1.5rem;
+      line-height: 1.5;
+      color: #5c574f;
+      text-align: center;
+      max-width: 40ch;
+      margin-inline: auto;
+      padding-block: 2rem;
+    }
+
+    /* Pair - Natural Height */
+    .block-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .block-pair {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .block-pair img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Full Width Image */
+    .block-full img {
+      width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      font-size: 0.85rem;
+      color: #948d82;
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+
+    .comparison {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: #EFEAE3;
+      border-radius: 8px;
+    }
+
+    .comparison h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #E86A4A;
+    }
+
+    .comparison ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .comparison li {
+      padding-left: 1.5rem;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    .comparison li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #E86A4A;
+    }
+
+    @media (max-width: 700px) {
+      .comparison ul {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Journal Detail Layout Mockups</h1>
+    <p>Two different approaches for laying out the same Osaka temple journal entry. Same photos, different visual rhythm.</p>
+  </div>
+
+  <!-- VERSION A: CLEAN & STRUCTURED -->
+  <div class="version-container">
+    <div class="version-header">
+      <h2>Version A: Clean & Structured</h2>
+      <p>Traditional editorial layout. Hero image, uniform grids, predictable flow. Professional, easy to scan.</p>
+    </div>
+
+    <div class="entry-head">
+      <h1 class="entry-title">Osaka, December</h1>
+      <p class="entry-meta">25 June 2026 · Osaka, Japan · Photo</p>
+      <p class="entry-intro">First trip back in three years. Cold mornings, warm afternoons, neon every night.</p>
+    </div>
+
+    <div class="flow">
+      <!-- Hero Image -->
+      <div class="block-hero">
+        <img src="../images/a-tryout-for-the-first-time/16-dscf0157.jpg" alt="">
+        <p class="caption">Dotonbori at dusk</p>
+      </div>
+
+      <!-- Text Note -->
+      <div class="block-text">
+        Forgot how much walking you do here. Fifteen thousand steps before lunch.
+      </div>
+
+      <!-- Triptych - Uniform -->
+      <div class="block-triptych">
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/24-dscf0208.jpg" alt="">
+        </div>
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/28-dscf0223.jpg" alt="">
+        </div>
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/32-dscf0236.jpg" alt="">
+        </div>
+      </div>
+
+      <!-- Detail Grid - Square Crops -->
+      <div class="block-detail-grid">
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/01-dscf0064.jpg" alt="">
+        </div>
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/05-dscf0081.jpg" alt="">
+        </div>
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/09-dscf0111.jpg" alt="">
+        </div>
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/12-dscf0136.jpg" alt="">
+        </div>
+      </div>
+
+      <!-- Text Note -->
+      <div class="block-text">
+        Every neighborhood has its own logic. Takes a few days to figure out where you actually are.
+      </div>
+
+      <!-- Pair - Natural Height -->
+      <div class="block-pair">
+        <img src="../images/a-tryout-for-the-first-time/34-dscf0248.jpg" alt="">
+        <img src="../images/a-tryout-for-the-first-time/36-dscf0254.jpg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- VERSION B: DYNAMIC & EDITORIAL -->
+  <div class="version-container">
+    <div class="version-header">
+      <h2>Version B: Dynamic & Editorial</h2>
+      <p>Magazine-style layout. Mixed sizes, offset grids, visual hierarchy. More dynamic, storytelling feel.</p>
+    </div>
+
+    <div class="entry-head">
+      <h1 class="entry-title">Osaka, December</h1>
+      <p class="entry-meta">25 June 2026 · Osaka, Japan · Photo</p>
+      <p class="entry-intro">First trip back in three years. Cold mornings, warm afternoons, neon every night.</p>
+    </div>
+
+    <div class="flow">
+      <!-- Magazine Grid - Large + Small Details -->
+      <div class="block-magazine">
+        <div class="hero">
+          <img src="../images/a-tryout-for-the-first-time/16-dscf0157.jpg" alt="">
+        </div>
+        <div class="detail">
+          <img src="../images/a-tryout-for-the-first-time/01-dscf0064.jpg" alt="">
+        </div>
+        <div class="detail">
+          <img src="../images/a-tryout-for-the-first-time/05-dscf0081.jpg" alt="">
+        </div>
+      </div>
+      <p class="caption">Dotonbori at dusk, with street scenes</p>
+
+      <!-- Text Note -->
+      <div class="block-text">
+        Forgot how much walking you do here. Fifteen thousand steps before lunch.
+      </div>
+
+      <!-- Offset Pair - Large + Small Portrait -->
+      <div class="block-offset">
+        <div class="large">
+          <img src="../images/a-tryout-for-the-first-time/24-dscf0208.jpg" alt="">
+        </div>
+        <div class="small">
+          <img src="../images/a-tryout-for-the-first-time/28-dscf0223.jpg" alt="">
+        </div>
+      </div>
+
+      <!-- Full Width Image -->
+      <div class="block-full">
+        <img src="../images/a-tryout-for-the-first-time/32-dscf0236.jpg" alt="">
+        <p class="caption">Night streets</p>
+      </div>
+
+      <!-- Detail Grid - Square Crops (3 instead of 4) -->
+      <div class="block-detail-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/09-dscf0111.jpg" alt="">
+        </div>
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/12-dscf0136.jpg" alt="">
+        </div>
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/18-dscf0171.jpg" alt="">
+        </div>
+      </div>
+
+      <!-- Text Note -->
+      <div class="block-text">
+        Every neighborhood has its own logic. Takes a few days to figure out where you actually are.
+      </div>
+
+      <!-- Triptych -->
+      <div class="block-triptych">
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/21-dscf0187.jpg" alt="">
+        </div>
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/34-dscf0248.jpg" alt="">
+        </div>
+        <div class="cell">
+          <img src="../images/a-tryout-for-the-first-time/36-dscf0254.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <div class="comparison">
+    <h3>Key Differences</h3>
+    <ul>
+      <li><strong>Version A:</strong> Hero → Text → Uniform grids → Predictable rhythm</li>
+      <li><strong>Version B:</strong> Magazine grid → Offset pairs → Mixed sizes → Dynamic flow</li>
+
+      <li><strong>Version A:</strong> All grids same size within type (4 squares, 3 triptych, 2 pair)</li>
+      <li><strong>Version B:</strong> Large images next to small details, varied compositions</li>
+
+      <li><strong>Version A:</strong> Professional, clean, easy to scan</li>
+      <li><strong>Version B:</strong> Editorial, storytelling, magazine feel</li>
+
+      <li><strong>Version A:</strong> Detail grid shows 4 squares uniformly</li>
+      <li><strong>Version B:</strong> Magazine block: 1 large (2×2) + 2 small (1×1)</li>
+    </ul>
+  </div>
+
+</body>
+</html>

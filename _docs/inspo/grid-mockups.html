@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid Layout Mockups - Slow Light</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      background: #1a1a1a;
+      color: #e5e5e5;
+      padding: 3rem 2rem;
+      line-height: 1.5;
+    }
+
+    .header {
+      max-width: 1400px;
+      margin: 0 auto 4rem;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      color: #999;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .option-section {
+      max-width: 1400px;
+      margin: 0 auto 5rem;
+      background: #222;
+      border-radius: 8px;
+      padding: 2rem;
+      border: 1px solid #333;
+    }
+
+    .option-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #333;
+    }
+
+    .option-header h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .option-header p {
+      color: #999;
+      font-size: 1rem;
+    }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: #1a1a1a;
+      border-radius: 4px;
+    }
+
+    .pros-cons h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+      color: #666;
+    }
+
+    .pros-cons ul {
+      list-style: none;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .pros-cons .pros li::before {
+      content: "✓ ";
+      color: #4ade80;
+      margin-right: 0.5rem;
+    }
+
+    .pros-cons .cons li::before {
+      content: "× ";
+      color: #f87171;
+      margin-right: 0.5rem;
+    }
+
+    /* Grid containers */
+    .grid-demo {
+      background: #0a0a0a;
+      padding: 2rem;
+      border-radius: 4px;
+    }
+
+    /* Option A: Uniform Grid */
+    .grid-uniform {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 0;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #444;
+    }
+
+    .card-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-intro {
+      font-size: 0.9rem;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    /* Option B: Featured + Uniform */
+    .grid-featured {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card-featured {
+      grid-column: span 2;
+    }
+
+    .card-featured .card-image {
+      aspect-ratio: 8 / 3;
+    }
+
+    /* Option C: Alternating Rows */
+    .grid-alternating .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid-alternating .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid-alternating .row-2 .card-image {
+      aspect-ratio: 3 / 2;
+    }
+
+    /* Option D: Masonry */
+    .grid-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card-tall .card-image {
+      aspect-ratio: 3 / 4;
+    }
+
+    .card-short .card-image {
+      aspect-ratio: 16 / 9;
+    }
+
+    .card-square .card-image {
+      aspect-ratio: 1 / 1;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 1rem;
+      border-radius: 2px;
+    }
+
+    .badge.recommended {
+      background: rgba(74, 222, 128, 0.1);
+      border-color: rgba(74, 222, 128, 0.3);
+      color: #4ade80;
+    }
+
+    @media (max-width: 900px) {
+      .grid-uniform,
+      .grid-featured,
+      .grid-masonry {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card-featured {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 2rem 1rem;
+      }
+
+      .grid-uniform,
+      .grid-featured,
+      .grid-masonry {
+        grid-template-columns: 1fr;
+      }
+
+      .card-featured {
+        grid-column: span 1;
+      }
+
+      .pros-cons {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Grid Layout Mockups</h1>
+    <p>Four visual options for Slow Light homepage. Using your actual photos to show how each layout feels.</p>
+  </div>
+
+  <!-- OPTION A: UNIFORM GRID -->
+  <div class="option-section">
+    <div class="option-header">
+      <h2>Option A: Uniform Grid</h2>
+      <p>All cards same size. Creates clean, predictable rhythm like Peter McKinnon.</p>
+    </div>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Very clean and professional</li>
+          <li>Easy to scan</li>
+          <li>No visual chaos</li>
+          <li>Works perfectly with card design</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>Less dynamic than mixed sizes</li>
+          <li>Could feel repetitive</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-demo">
+      <div class="grid-uniform">
+        <div class="card">
+          <img class="card-image" src="../images/a-tryout-for-the-first-time/01-dscf0064.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Morning commute</h3>
+            <p class="card-meta">30 June 2026 · Rotterdam</p>
+            <p class="card-intro">Same route every morning. Different light every time.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/wow/01-dscf0350.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Saturday in the park</h3>
+            <p class="card-meta">29 June 2026 · Rotterdam</p>
+            <p class="card-intro">No agenda, just walking. Four hours that felt like twenty minutes.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/insert-test/01-ins-a.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Late spring color</h3>
+            <p class="card-meta">27 June 2026 · Osaka</p>
+            <p class="card-intro">Last days of spring before everything burns green in summer.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/rain-after-six/01-sample-1.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">After the rain</h3>
+            <p class="card-meta">26 June 2026 · Rotterdam</p>
+            <p class="card-intro">Quick walk after an hour of hard rain. Everything reflective, everyone gone.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/a-tryout-for-the-first-time/16-dscf0157.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Osaka, December</h3>
+            <p class="card-meta">25 June 2026 · Osaka, Japan</p>
+            <p class="card-intro">First trip back in three years. Cold mornings, warm afternoons, neon every night.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/wow/05-dscf0355.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Evening walk</h3>
+            <p class="card-meta">24 June 2026 · Rotterdam</p>
+            <p class="card-intro">Golden hour light on empty streets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTION B: FEATURED + UNIFORM -->
+  <div class="option-section">
+    <div class="option-header">
+      <h2>Option B: Featured + Uniform</h2>
+      <p>Mostly uniform grid with occasional featured posts (2× width). Recommended.</p>
+      <span class="badge recommended">Recommended</span>
+    </div>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Adds hierarchy without chaos</li>
+          <li>Highlights your best work</li>
+          <li>Still mostly predictable</li>
+          <li>More visual interest than uniform</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>Needs curation (which are featured)</li>
+          <li>Slightly more complex layout</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-demo">
+      <div class="grid-featured">
+        <div class="card card-featured">
+          <img class="card-image" src="../images/a-tryout-for-the-first-time/16-dscf0157.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Osaka, December</h3>
+            <p class="card-meta">25 June 2026 · Osaka, Japan</p>
+            <p class="card-intro">First trip back in three years. Cold mornings, warm afternoons, neon every night.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/a-tryout-for-the-first-time/01-dscf0064.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Morning commute</h3>
+            <p class="card-meta">30 June 2026 · Rotterdam</p>
+            <p class="card-intro">Same route every morning. Different light every time.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/wow/01-dscf0350.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Saturday in the park</h3>
+            <p class="card-meta">29 June 2026 · Rotterdam</p>
+            <p class="card-intro">No agenda, just walking. Four hours that felt like twenty minutes.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/insert-test/01-ins-a.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Late spring color</h3>
+            <p class="card-meta">27 June 2026 · Osaka</p>
+            <p class="card-intro">Last days of spring before everything burns green in summer.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/rain-after-six/01-sample-1.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">After the rain</h3>
+            <p class="card-meta">26 June 2026 · Rotterdam</p>
+            <p class="card-intro">Quick walk after an hour of hard rain.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTION C: ALTERNATING ROWS -->
+  <div class="option-section">
+    <div class="option-header">
+      <h2>Option C: Alternating Rows</h2>
+      <p>Pattern that alternates: 3 cards → 2 cards → 3 cards → 2 cards</p>
+    </div>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>More dynamic than uniform</li>
+          <li>Still predictable pattern</li>
+          <li>Creates visual breathing room</li>
+          <li>Good for long scrolling</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>Pattern might feel forced</li>
+          <li>Need enough content to see rhythm</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-demo">
+      <div class="grid-alternating">
+        <div class="row-3">
+          <div class="card">
+            <img class="card-image" src="../images/a-tryout-for-the-first-time/01-dscf0064.jpg" alt="">
+            <div class="card-body">
+              <h3 class="card-title">Morning commute</h3>
+              <p class="card-meta">30 June 2026 · Rotterdam</p>
+              <p class="card-intro">Same route every morning.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-image" src="../images/wow/01-dscf0350.jpg" alt="">
+            <div class="card-body">
+              <h3 class="card-title">Saturday in the park</h3>
+              <p class="card-meta">29 June 2026 · Rotterdam</p>
+              <p class="card-intro">Four hours that felt like twenty minutes.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-image" src="../images/insert-test/01-ins-a.jpg" alt="">
+            <div class="card-body">
+              <h3 class="card-title">Late spring color</h3>
+              <p class="card-meta">27 June 2026 · Osaka</p>
+              <p class="card-intro">Last days of spring.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="card">
+            <img class="card-image" src="../images/rain-after-six/01-sample-1.jpg" alt="">
+            <div class="card-body">
+              <h3 class="card-title">After the rain</h3>
+              <p class="card-meta">26 June 2026 · Rotterdam</p>
+              <p class="card-intro">Quick walk after hard rain. Everything reflective, everyone gone.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-image" src="../images/a-tryout-for-the-first-time/16-dscf0157.jpg" alt="">
+            <div class="card-body">
+              <h3 class="card-title">Osaka, December</h3>
+              <p class="card-meta">25 June 2026 · Osaka, Japan</p>
+              <p class="card-intro">First trip back in three years. Cold mornings, warm afternoons.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="card">
+            <img class="card-image" src="../images/wow/05-dscf0355.jpg" alt="">
+            <div class="card-body">
+              <h3 class="card-title">Evening walk</h3>
+              <p class="card-meta">24 June 2026 · Rotterdam</p>
+              <p class="card-intro">Golden hour light.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-image" src="../images/insert-test/04-dscf0355.jpg" alt="">
+            <div class="card-body">
+              <h3 class="card-title">Street scenes</h3>
+              <p class="card-meta">23 June 2026 · Osaka</p>
+              <p class="card-intro">Every corner felt deliberate.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img class="card-image" src="../images/a-tryout-for-the-first-time/09-dscf0111.jpg" alt="">
+            <div class="card-body">
+              <h3 class="card-title">Night lights</h3>
+              <p class="card-meta">22 June 2026 · Osaka</p>
+              <p class="card-intro">Neon everywhere.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTION D: MASONRY -->
+  <div class="option-section">
+    <div class="option-header">
+      <h2>Option D: Masonry (Natural Heights)</h2>
+      <p>Each card keeps natural height based on cover image. Like Pinterest/Unsplash.</p>
+    </div>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>Pros</h4>
+        <ul>
+          <li>Respects original photo proportions</li>
+          <li>Organic, editorial feel</li>
+          <li>Good for varied content</li>
+          <li>Visually interesting</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>Cons</h4>
+        <ul>
+          <li>Can feel chaotic with varied sizes</li>
+          <li>Harder to control visual rhythm</li>
+          <li>Text at different vertical positions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-demo">
+      <div class="grid-masonry">
+        <div class="card card-tall">
+          <img class="card-image" src="../images/a-tryout-for-the-first-time/01-dscf0064.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Morning commute</h3>
+            <p class="card-meta">30 June 2026 · Rotterdam</p>
+            <p class="card-intro">Same route every morning. Different light every time.</p>
+          </div>
+        </div>
+
+        <div class="card card-short">
+          <img class="card-image" src="../images/wow/01-dscf0350.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Saturday in the park</h3>
+            <p class="card-meta">29 June 2026 · Rotterdam</p>
+            <p class="card-intro">No agenda, just walking.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img class="card-image" src="../images/insert-test/01-ins-a.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Late spring color</h3>
+            <p class="card-meta">27 June 2026 · Osaka</p>
+            <p class="card-intro">Last days of spring before summer.</p>
+          </div>
+        </div>
+
+        <div class="card card-square">
+          <img class="card-image" src="../images/rain-after-six/01-sample-1.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">After the rain</h3>
+            <p class="card-meta">26 June 2026 · Rotterdam</p>
+            <p class="card-intro">Quick walk after hard rain. Everything reflective.</p>
+          </div>
+        </div>
+
+        <div class="card card-tall">
+          <img class="card-image" src="../images/a-tryout-for-the-first-time/16-dscf0157.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Osaka, December</h3>
+            <p class="card-meta">25 June 2026 · Osaka, Japan</p>
+            <p class="card-intro">First trip back in three years.</p>
+          </div>
+        </div>
+
+        <div class="card card-short">
+          <img class="card-image" src="../images/wow/05-dscf0355.jpg" alt="">
+          <div class="card-body">
+            <h3 class="card-title">Evening walk</h3>
+            <p class="card-meta">24 June 2026 · Rotterdam</p>
+            <p class="card-intro">Golden hour light on empty streets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

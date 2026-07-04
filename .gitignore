@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Claude Code
+.claude/
+
+# Editor
+.vscode/
+.idea/
+
+# Local environment
+.env
+.env.local
+_archive/backups/*.tar.gz
+_archive/backups/visual-journal-production/

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Step 2 — Arrange & Edit</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #F7F4F0;
+      --panel-bg: #fff;
+      --border: #E3DDD3;
+      --ink: #242424;
+      --ink-soft: #5c574f;
+      --ink-muted: #948d82;
+      --coral: #E86A4A;
+      --hover-overlay: rgba(0, 0, 0, 0.03);
+      --control-bg: rgba(255, 255, 255, 0.95);
+      --control-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .studio-container {
+      display: grid;
+      grid-template-columns: 280px 1fr 300px;
+      height: 100vh;
+    }
+
+    .library-panel {
+      background: var(--panel-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 1.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+    }
+
+    .library-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .library-item {
+      margin-bottom: 0.75rem;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: grab;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .library-item:hover {
+      border-color: var(--coral);
+      transform: scale(1.02);
+    }
+
+    .library-item.dragging {
+      opacity: 0.4;
+    }
+
+    .library-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-panel {
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 3rem 2rem;
+    }
+
+    .preview-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .entry-header {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .entry-header h1 {
+      font-family: Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+
+    .entry-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .preview-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .add-text-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: transparent;
+      border: 2px dashed var(--border);
+      border-radius: 4px;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      opacity: 0.5;
+    }
+
+    .add-text-btn:hover {
+      opacity: 1;
+      border-color: var(--coral);
+      color: var(--coral);
+      background: rgba(232, 106, 74, 0.03);
+    }
+
+    /* Image Row - uses flexbox for easier drop zone insertion */
+    .image-row {
+      display: flex;
+      gap: 0.75rem;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .image-row:hover {
+      border-color: var(--border);
+    }
+
+    .img-cell {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .img-cell.dragging {
+      opacity: 0.3;
+    }
+
+    .img-cell.cropping {
+      cursor: move;
+    }
+
+    .img-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: none;
+      user-select: none;
+    }
+
+    .img-cell[data-ratio="4:3"] img { aspect-ratio: 4 / 3; }
+    .img-cell[data-ratio="1:1"] img { aspect-ratio: 1 / 1; }
+    .img-cell[data-ratio="3:4"] img { aspect-ratio: 3 / 4; }
+
+    /* Drop Zone in Row - hidden by default, only visible when dragging */
+    .row-drop {
+      min-width: 0;
+      width: 0;
+      background: transparent;
+      border: 2px dashed transparent;
+      border-radius: 4px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      font-size: 1.5rem;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .image-row.dragging-over .row-drop {
+      min-width: 20px;
+      width: 20px;
+      opacity: 0.3;
+      border-color: var(--border);
+      color: var(--ink-muted);
+    }
+
+    .row-drop.active {
+      opacity: 1 !important;
+      min-width: 60px;
+      width: 60px;
+      background: rgba(232, 106, 74, 0.15);
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    /* Between-Row Drop Zone */
+    .drop-zone {
+      min-height: 6px;
+      background: transparent;
+      transition: all 0.2s;
+      border-radius: 4px;
+    }
+
+    .drop-zone.active {
+      min-height: 60px;
+      background: rgba(232, 106, 74, 0.1);
+      border: 2px dashed var(--coral);
+      margin: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--coral);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Controls */
+    .img-controls {
+      position: absolute;
+      bottom: 0.5rem;
+      left: 0.5rem;
+      right: 0.5rem;
+      display: flex;
+      gap: 0.35rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 15;
+      justify-content: space-between;
+    }
+
+    .img-cell:hover .img-controls,
+    .img-cell.cropping .img-controls {
+      opacity: 1;
+    }
+
+    .aspect-group {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .aspect-btn, .crop-btn, .delete-btn {
+      width: 32px;
+      height: 32px;
+      background: var(--control-bg);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--control-shadow);
+      font-size: 1rem;
+    }
+
+    .aspect-btn:hover, .crop-btn:hover {
+      background: white;
+      border-color: var(--coral);
+    }
+
+    .aspect-btn.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: white;
+    }
+
+    .crop-btn {
+      font-size: 0.9rem;
+    }
+
+    .delete-btn {
+      border-width: 1px;
+      color: #d44;
+    }
+
+    .delete-btn:hover {
+      background: #d44;
+      color: white;
+      border-color: #d44;
+    }
+
+    /* Crop Controls */
+    .crop-controls {
+      position: absolute;
+      top: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--control-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 0.5rem 1rem;
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--control-shadow);
+      z-index: 20;
+    }
+
+    .img-cell.cropping .crop-controls {
+      display: flex;
+    }
+
+    .crop-controls label {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .crop-controls input[type="range"] {
+      width: 120px;
+    }
+
+    .done-btn {
+      background: var(--coral);
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Text Block */
+    .text-block {
+      padding: 2rem;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: text;
+      position: relative;
+      border: 2px solid transparent;
+    }
+
+    .text-block:hover {
+      background: var(--hover-overlay);
+      border-color: var(--border);
+    }
+
+    .text-block .editable-text {
+      width: 100%;
+      text-align: center;
+      outline: none;
+    }
+
+    .text-block:focus-within {
+      background: white;
+      border-color: var(--coral);
+    }
+
+    .text-block .delete-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      opacity: 0;
+    }
+
+    .text-block:hover .delete-btn {
+      opacity: 1;
+    }
+
+    .publish-panel {
+      background: var(--panel-bg);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .publish-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 1rem;
+    }
+
+    .metadata-section {
+      margin-bottom: 2rem;
+    }
+
+    .metadata-section h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      margin-bottom: 0.75rem;
+    }
+
+    .guide-box {
+      background: var(--hover-overlay);
+      padding: 1rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .guide-box strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--ink);
+    }
+
+    .publish-actions {
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .publish-btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .publish-btn.primary {
+      background: var(--coral);
+      color: white;
+    }
+
+    .publish-btn.secondary {
+      background: var(--hover-overlay);
+      color: var(--ink-soft);
+      border: 1px solid var(--border);
+    }
+
+    .status-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--panel-bg);
+      border-top: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      z-index: 100;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="studio-container">
+
+    <div class="library-panel">
+      <div class="panel-header"><h2>Content Library</h2></div>
+      <div class="library-content" id="library"></div>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-content">
+        <div class="entry-header">
+          <h1>Osaka, December</h1>
+          <p class="entry-meta">25 June 2026 · Osaka, Japan</p>
+        </div>
+        <div class="preview-blocks" id="preview"></div>
+      </div>
+    </div>
+
+    <div class="publish-panel">
+      <div class="panel-header"><h2>Publishing</h2></div>
+      <div class="publish-content">
+        <div class="metadata-section">
+          <h3>How to Use</h3>
+          <div class="guide-box">
+            <strong>Drag & Drop Anywhere</strong>
+            • Drag from library to any position<br>
+            • Drag between images in same row<br>
+            • Drag between rows<br>
+            • Drop zones appear when dragging
+          </div>
+        </div>
+        <div class="metadata-section">
+          <h3>Aspect Ratios</h3>
+          <div class="guide-box">
+            <strong>□ 1:1</strong> Square<br>
+            <strong>▭ 4:3</strong> Landscape<br>
+            <strong>▯ 3:4</strong> Portrait
+          </div>
+        </div>
+      </div>
+      <div class="publish-actions">
+        <button class="publish-btn primary">Publish</button>
+        <button class="publish-btn secondary">Save Draft</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div><span id="stats"></span></div>
+    <div>Step 2: Arrange & Edit</div>
+  </div>
+
+  <script>
+    const allImages = [
+      { id: 1, src: 'images/a-tryout-for-the-first-time/16-dscf0157.jpg' },
+      { id: 2, src: 'images/a-tryout-for-the-first-time/24-dscf0208.jpg' },
+      { id: 3, src: 'images/a-tryout-for-the-first-time/32-dscf0236.jpg' },
+      { id: 4, src: 'images/a-tryout-for-the-first-time/28-dscf0223.jpg' },
+      { id: 5, src: 'images/a-tryout-for-the-first-time/09-dscf0111.jpg' },
+      { id: 6, src: 'images/a-tryout-for-the-first-time/12-dscf0136.jpg' },
+      { id: 7, src: 'images/a-tryout-for-the-first-time/18-dscf0171.jpg' },
+      { id: 8, src: 'images/a-tryout-for-the-first-time/21-dscf0187.jpg' },
+      { id: 9, src: 'images/a-tryout-for-the-first-time/34-dscf0248.jpg' },
+      { id: 10, src: 'images/a-tryout-for-the-first-time/36-dscf0254.jpg' },
+    ];
+
+    let rows = [
+      { type: 'image', images: [{ ...allImages[0], ratio: '4:3', crop: { zoom: 1, offsetX: 0, offsetY: 0 } }] },
+      { type: 'image', images: [
+        { ...allImages[1], ratio: '4:3', crop: { zoom: 1, offsetX: 0, offsetY: 0 } },
+        { ...allImages[2], ratio: '4:3', crop: { zoom: 1, offsetX: 0, offsetY: 0 } },
+        { ...allImages[3], ratio: '4:3', crop: { zoom: 1, offsetX: 0, offsetY: 0 } }
+      ]},
+      { type: 'image', images: [
+        { ...allImages[4], ratio: '1:1', crop: { zoom: 1, offsetX: 0, offsetY: 0 } },
+        { ...allImages[5], ratio: '1:1', crop: { zoom: 1, offsetX: 0, offsetY: 0 } },
+        { ...allImages[6], ratio: '1:1', crop: { zoom: 1, offsetX: 0, offsetY: 0 } }
+      ]},
+      { type: 'image', images: [
+        { ...allImages[7], ratio: '4:3', crop: { zoom: 1, offsetX: 0, offsetY: 0 } },
+        { ...allImages[8], ratio: '4:3', crop: { zoom: 1, offsetX: 0, offsetY: 0 } }
+      ]},
+    ];
+
+    let library = [allImages[9]];
+    let draggedImage = null;
+    let dragSource = null;
+    let isDragging = false;
+
+    function render() {
+      renderLibrary();
+      renderPreview();
+      updateStats();
+    }
+
+    function renderLibrary() {
+      const container = document.getElementById('library');
+      container.innerHTML = '';
+
+      library.forEach((img) => {
+        const div = document.createElement('div');
+        div.className = 'library-item';
+        div.draggable = true;
+        div.innerHTML = `<img src="${img.src}">`;
+
+        div.ondragstart = (e) => {
+          draggedImage = img;
+          dragSource = 'library';
+          isDragging = true;
+          div.classList.add('dragging');
+          document.querySelectorAll('.image-row').forEach(r => r.classList.add('dragging-over'));
+        };
+
+        div.ondragend = () => {
+          div.classList.remove('dragging');
+          isDragging = false;
+          document.querySelectorAll('.image-row').forEach(r => r.classList.remove('dragging-over'));
+        };
+
+        container.appendChild(div);
+      });
+    }
+
+    function renderPreview() {
+      const container = document.getElementById('preview');
+      container.innerHTML = '';
+
+      rows.forEach((row, rowIdx) => {
+        container.appendChild(createDropZone(rowIdx));
+
+        const addTextBtn = document.createElement('button');
+        addTextBtn.className = 'add-text-btn';
+        addTextBtn.textContent = '+ Add Text';
+        addTextBtn.onclick = () => {
+          rows.splice(rowIdx, 0, { type: 'text', text: 'Type your note here...' });
+          render();
+        };
+        container.appendChild(addTextBtn);
+
+        if (row.type === 'text') {
+          const textBlock = document.createElement('div');
+          textBlock.className = 'text-block';
+
+          const textDiv = document.createElement('div');
+          textDiv.className = 'editable-text';
+          textDiv.contentEditable = true;
+          textDiv.textContent = row.text;
+          textDiv.onblur = () => rows[rowIdx].text = textDiv.textContent;
+
+          const delBtn = document.createElement('div');
+          delBtn.className = 'delete-btn';
+          delBtn.textContent = '×';
+          delBtn.onclick = () => { rows.splice(rowIdx, 1); render(); };
+
+          textBlock.appendChild(textDiv);
+          textBlock.appendChild(delBtn);
+          container.appendChild(textBlock);
+        } else {
+          const rowDiv = document.createElement('div');
+          rowDiv.className = 'image-row';
+
+          // Add drop zone before first image
+          rowDiv.appendChild(createRowDropZone(rowIdx, 0, row.images.length));
+
+          row.images.forEach((img, imgIdx) => {
+            rowDiv.appendChild(createImageCell(img, rowIdx, imgIdx));
+
+            // Always add drop zone after each image (for reordering)
+            rowDiv.appendChild(createRowDropZone(rowIdx, imgIdx + 1, row.images.length));
+          });
+
+          container.appendChild(rowDiv);
+        }
+      });
+
+      container.appendChild(createDropZone(rows.length));
+
+      const finalAddBtn = document.createElement('button');
+      finalAddBtn.className = 'add-text-btn';
+      finalAddBtn.textContent = '+ Add Text';
+      finalAddBtn.onclick = () => {
+        rows.push({ type: 'text', text: 'Type your note here...' });
+        render();
+      };
+      container.appendChild(finalAddBtn);
+    }
+
+    function createImageCell(img, rowIdx, imgIdx) {
+      const cell = document.createElement('div');
+      cell.className = 'img-cell';
+      cell.dataset.ratio = img.ratio;
+      cell.draggable = true;
+
+      const imgEl = document.createElement('img');
+      imgEl.src = img.src;
+      imgEl.draggable = false;
+      updateImageTransform(imgEl, img.crop);
+      cell.appendChild(imgEl);
+
+      const controls = document.createElement('div');
+      controls.className = 'img-controls';
+      controls.innerHTML = `
+        <div class="aspect-group">
+          <div class="aspect-btn ${img.ratio === '1:1' ? 'active' : ''}" data-ratio="1:1">□</div>
+          <div class="aspect-btn ${img.ratio === '4:3' ? 'active' : ''}" data-ratio="4:3">▭</div>
+          <div class="aspect-btn ${img.ratio === '3:4' ? 'active' : ''}" data-ratio="3:4">▯</div>
+        </div>
+        <div style="display:flex;gap:0.35rem">
+          <div class="crop-btn">✂️</div>
+          <div class="delete-btn">×</div>
+        </div>
+      `;
+
+      controls.querySelectorAll('.aspect-btn').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          rows[rowIdx].images[imgIdx].ratio = btn.dataset.ratio;
+          render();
+        };
+      });
+
+      controls.querySelector('.crop-btn').onclick = (e) => {
+        e.stopPropagation();
+        cell.classList.add('cropping');
+        cell.draggable = false;
+      };
+
+      controls.querySelector('.delete-btn').onclick = (e) => {
+        e.stopPropagation();
+        const removed = rows[rowIdx].images.splice(imgIdx, 1)[0];
+        library.push(removed);
+        if (rows[rowIdx].images.length === 0) rows.splice(rowIdx, 1);
+        render();
+      };
+
+      cell.appendChild(controls);
+
+      const cropControls = document.createElement('div');
+      cropControls.className = 'crop-controls';
+      cropControls.innerHTML = `
+        <label>Zoom</label>
+        <input type="range" min="100" max="200" value="${img.crop.zoom * 100}">
+        <button class="done-btn">Done</button>
+      `;
+
+      cropControls.querySelector('input').oninput = (e) => {
+        rows[rowIdx].images[imgIdx].crop.zoom = e.target.value / 100;
+        updateImageTransform(imgEl, rows[rowIdx].images[imgIdx].crop);
+      };
+
+      cropControls.querySelector('.done-btn').onclick = () => {
+        cell.classList.remove('cropping');
+        cell.draggable = true;
+      };
+
+      cell.appendChild(cropControls);
+
+      let panning = false, startX, startY;
+
+      imgEl.onmousedown = (e) => {
+        if (!cell.classList.contains('cropping')) return;
+        e.preventDefault();
+        panning = true;
+        startX = e.clientX - img.crop.offsetX;
+        startY = e.clientY - img.crop.offsetY;
+      };
+
+      document.addEventListener('mousemove', (e) => {
+        if (!panning) return;
+        rows[rowIdx].images[imgIdx].crop.offsetX = e.clientX - startX;
+        rows[rowIdx].images[imgIdx].crop.offsetY = e.clientY - startY;
+        updateImageTransform(imgEl, rows[rowIdx].images[imgIdx].crop);
+      });
+
+      document.addEventListener('mouseup', () => panning = false);
+
+      cell.ondragstart = (e) => {
+        if (cell.classList.contains('cropping')) {
+          e.preventDefault();
+          return;
+        }
+        draggedImage = img;
+        dragSource = { rowIdx, imgIdx };
+        isDragging = true;
+        cell.classList.add('dragging');
+        document.querySelectorAll('.image-row').forEach(r => r.classList.add('dragging-over'));
+      };
+
+      cell.ondragend = () => {
+        cell.classList.remove('dragging');
+        isDragging = false;
+        document.querySelectorAll('.image-row').forEach(r => r.classList.remove('dragging-over'));
+      };
+
+      return cell;
+    }
+
+    function updateImageTransform(imgEl, crop) {
+      imgEl.style.transform = `scale(${crop.zoom}) translate(${crop.offsetX}px, ${crop.offsetY}px)`;
+    }
+
+    function createRowDropZone(rowIdx, position, currentCount) {
+      const zone = document.createElement('div');
+      zone.className = 'row-drop';
+      zone.textContent = '+';
+
+      zone.ondragover = (e) => {
+        e.preventDefault();
+
+        // Only allow drop if:
+        // - Adding from library and row not full (< 3)
+        // - Or reordering within same row or from another row
+        const isFromLibrary = dragSource === 'library';
+        const isReorder = dragSource && dragSource !== 'library';
+        const rowNotFull = currentCount < 3;
+
+        if ((isFromLibrary && rowNotFull) || isReorder) {
+          zone.classList.add('active');
+        }
+      };
+
+      zone.ondragleave = () => zone.classList.remove('active');
+
+      zone.ondrop = (e) => {
+        e.preventDefault();
+        zone.classList.remove('active');
+
+        const isFromLibrary = dragSource === 'library';
+        const isReorder = dragSource && dragSource !== 'library';
+        const rowNotFull = currentCount < 3;
+
+        // Only process drop if valid
+        if (!(isFromLibrary && rowNotFull) && !isReorder) {
+          return;
+        }
+
+        if (dragSource === 'library') {
+          library.splice(library.indexOf(draggedImage), 1);
+          rows[rowIdx].images.splice(position, 0, { ...draggedImage, ratio: '4:3', crop: { zoom: 1, offsetX: 0, offsetY: 0 } });
+        } else if (dragSource) {
+          const { rowIdx: srcRow, imgIdx: srcImg } = dragSource;
+          const img = rows[srcRow].images.splice(srcImg, 1)[0];
+
+          if (rows[srcRow].images.length === 0) {
+            rows.splice(srcRow, 1);
+            if (rowIdx > srcRow) rowIdx--;
+          }
+
+          // Adjust position if moving within same row
+          let insertPos = position;
+          if (srcRow === rowIdx && srcImg < position) {
+            insertPos--;
+          }
+
+          rows[rowIdx].images.splice(insertPos, 0, img);
+        }
+
+        render();
+      };
+
+      return zone;
+    }
+
+    function createDropZone(rowIdx) {
+      const zone = document.createElement('div');
+      zone.className = 'drop-zone';
+
+      zone.ondragover = (e) => {
+        e.preventDefault();
+        zone.classList.add('active');
+        zone.textContent = 'Drop here';
+      };
+
+      zone.ondragleave = () => {
+        zone.classList.remove('active');
+        zone.textContent = '';
+      };
+
+      zone.ondrop = (e) => {
+        e.preventDefault();
+        zone.classList.remove('active');
+        zone.textContent = '';
+
+        if (dragSource === 'library') {
+          library.splice(library.indexOf(draggedImage), 1);
+          rows.splice(rowIdx, 0, { type: 'image', images: [{ ...draggedImage, ratio: '4:3', crop: { zoom: 1, offsetX: 0, offsetY: 0 } }] });
+        } else if (dragSource) {
+          const { rowIdx: srcRow, imgIdx: srcImg } = dragSource;
+          const img = rows[srcRow].images.splice(srcImg, 1)[0];
+          if (rows[srcRow].images.length === 0) {
+            rows.splice(srcRow, 1);
+            if (rowIdx > srcRow) rowIdx--;
+          }
+          rows.splice(rowIdx, 0, { type: 'image', images: [img] });
+        }
+
+        render();
+      };
+
+      return zone;
+    }
+
+    function updateStats() {
+      const imageCount = rows.filter(r => r.type === 'image').reduce((sum, r) => sum + r.images.length, 0);
+      document.getElementById('stats').textContent = `${rows.length} blocks · ${imageCount} images · ${library.length} in library`;
+    }
+
+    render();
+  </script>
+
+</body>
+</html>

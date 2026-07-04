@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Step 2 — Arrange & Edit</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #F7F4F0;
+      --panel-bg: #fff;
+      --border: #E3DDD3;
+      --ink: #242424;
+      --ink-soft: #5c574f;
+      --ink-muted: #948d82;
+      --coral: #E86A4A;
+      --hover-overlay: rgba(0, 0, 0, 0.03);
+      --control-bg: rgba(255, 255, 255, 0.95);
+      --control-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .studio-container {
+      display: grid;
+      grid-template-columns: 280px 1fr 300px;
+      height: 100vh;
+      gap: 0;
+    }
+
+    /* Left Panel */
+    .library-panel {
+      background: var(--panel-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 1.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+    }
+
+    .library-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    /* Center Panel - Preview */
+    .preview-panel {
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 3rem 2rem;
+    }
+
+    .preview-content {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .entry-header {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .entry-header h1 {
+      font-family: Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+
+    .entry-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Blocks Flow */
+    .blocks-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Block Base */
+    .block {
+      position: relative;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .block:hover {
+      border-color: var(--border);
+    }
+
+    .block.editing {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(232, 106, 74, 0.1);
+    }
+
+    /* Block Controls */
+    .block-controls {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 20;
+    }
+
+    .block:hover .block-controls {
+      opacity: 1;
+    }
+
+    .control-btn {
+      width: 32px;
+      height: 32px;
+      background: var(--control-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--control-shadow);
+      font-size: 0.9rem;
+    }
+
+    .control-btn:hover {
+      background: white;
+      border-color: var(--coral);
+    }
+
+    .drag-handle {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      width: 32px;
+      height: 32px;
+      background: var(--control-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      opacity: 0;
+      transition: opacity 0.2s;
+      box-shadow: var(--control-shadow);
+      z-index: 20;
+      font-size: 0.9rem;
+    }
+
+    .block:hover .drag-handle {
+      opacity: 1;
+    }
+
+    /* Single Image */
+    .block-single {
+      width: 100%;
+    }
+
+    .block-single img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .block-single[data-ratio="4:3"] img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .block-single[data-ratio="1:1"] img {
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+
+    .block-single[data-ratio="3:4"] img {
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    /* Pair */
+    .block-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .block-pair img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .block-pair[data-ratio="4:3"] img {
+      aspect-ratio: 4 / 3;
+    }
+
+    .block-pair[data-ratio="1:1"] img {
+      aspect-ratio: 1 / 1;
+    }
+
+    .block-pair[data-ratio="3:4"] img {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* Triptych */
+    .block-triptych {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .block-triptych img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Detail Grid */
+    .block-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .block-detail-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Offset Pair */
+    .block-offset {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .block-offset .large img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+    }
+
+    .block-offset .small img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Text Block */
+    .block-text {
+      padding: 2rem;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: text;
+    }
+
+    .block-text:hover {
+      background: var(--hover-overlay);
+    }
+
+    .block-text[contenteditable="true"]:focus {
+      outline: none;
+      background: white;
+    }
+
+    /* Image Item Controls */
+    .img-item {
+      position: relative;
+    }
+
+    .img-controls {
+      position: absolute;
+      bottom: 0.5rem;
+      left: 0.5rem;
+      display: flex;
+      gap: 0.35rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 15;
+    }
+
+    .img-item:hover .img-controls {
+      opacity: 1;
+    }
+
+    .aspect-btn {
+      width: 32px;
+      height: 32px;
+      background: var(--control-bg);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--control-shadow);
+      font-size: 1rem;
+    }
+
+    .aspect-btn:hover {
+      background: white;
+      border-color: var(--coral);
+    }
+
+    .aspect-btn.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: white;
+    }
+
+    .crop-btn {
+      width: 32px;
+      height: 32px;
+      background: var(--control-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--control-shadow);
+      font-size: 0.85rem;
+    }
+
+    .crop-btn:hover {
+      background: white;
+      border-color: var(--coral);
+    }
+
+    /* Right Panel */
+    .publish-panel {
+      background: var(--panel-bg);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .publish-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 1rem;
+    }
+
+    .metadata-section {
+      margin-bottom: 2rem;
+    }
+
+    .metadata-section h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      margin-bottom: 0.75rem;
+    }
+
+    .aspect-guide {
+      background: var(--hover-overlay);
+      padding: 1rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .aspect-guide strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--ink);
+    }
+
+    .publish-actions {
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .publish-btn {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .publish-btn.primary {
+      background: var(--coral);
+      color: white;
+    }
+
+    .publish-btn.secondary {
+      background: var(--hover-overlay);
+      color: var(--ink-soft);
+      border: 1px solid var(--border);
+    }
+
+    .publish-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--panel-bg);
+      border-top: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      z-index: 100;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="studio-container">
+
+    <!-- LEFT PANEL -->
+    <div class="library-panel">
+      <div class="panel-header">
+        <h2>Content Library</h2>
+      </div>
+      <div class="library-content">
+        <p style="padding: 1rem; text-align: center; color: var(--ink-muted); font-size: 0.85rem;">
+          Library drag-and-drop coming soon
+        </p>
+      </div>
+    </div>
+
+    <!-- CENTER PANEL -->
+    <div class="preview-panel">
+      <div class="preview-content">
+
+        <div class="entry-header">
+          <h1>Osaka, December</h1>
+          <p class="entry-meta">25 June 2026 · Osaka, Japan</p>
+        </div>
+
+        <div class="blocks-flow" id="blocks-container">
+          <!-- Blocks render here via JS -->
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="publish-panel">
+      <div class="panel-header">
+        <h2>Publishing</h2>
+      </div>
+      <div class="publish-content">
+
+        <div class="metadata-section">
+          <h3>Aspect Ratios</h3>
+          <div class="aspect-guide">
+            <strong>□ 1:1 Square</strong>
+            Detail shots, close-ups
+            <br><br>
+            <strong>▭ 4:3 Landscape</strong>
+            Standard horizontal (default)
+            <br><br>
+            <strong>▯ 3:4 Portrait</strong>
+            Vertical shots, tall subjects
+          </div>
+        </div>
+
+      </div>
+      <div class="publish-actions">
+        <button class="publish-btn primary">Publish</button>
+        <button class="publish-btn secondary">Save Draft</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="status-bar">
+    <div>
+      <span id="block-count">6 blocks</span> ·
+      <span>Auto-saved just now</span>
+    </div>
+    <div>
+      <span>Step 2: Arrange & Edit</span>
+    </div>
+  </div>
+
+  <script>
+    // Data structure: each item has type and aspect ratio
+    let contentItems = [
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/16-dscf0157.jpg', ratio: '4:3' },
+      { type: 'text', text: 'Forgot how much walking you do here. Fifteen thousand steps before lunch.' },
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/24-dscf0208.jpg', ratio: '4:3' },
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/32-dscf0236.jpg', ratio: '4:3' },
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/28-dscf0223.jpg', ratio: '3:4' },
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/09-dscf0111.jpg', ratio: '1:1' },
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/12-dscf0136.jpg', ratio: '1:1' },
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/18-dscf0171.jpg', ratio: '1:1' },
+      { type: 'text', text: 'Every neighborhood has its own logic. Takes a few days to figure out where you actually are.' },
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/21-dscf0187.jpg', ratio: '4:3' },
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/34-dscf0248.jpg', ratio: '4:3' },
+      { type: 'image', src: 'images/a-tryout-for-the-first-time/36-dscf0254.jpg', ratio: '4:3' },
+    ];
+
+    // Group consecutive images with same ratio into blocks
+    function groupIntoBlocks(items) {
+      const blocks = [];
+      let i = 0;
+
+      while (i < items.length) {
+        const item = items[i];
+
+        if (item.type === 'text') {
+          blocks.push({ type: 'text', text: item.text });
+          i++;
+        } else if (item.type === 'image') {
+          // Look ahead for consecutive images with same ratio
+          const group = [item];
+          let j = i + 1;
+          while (j < items.length && items[j].type === 'image' && items[j].ratio === item.ratio) {
+            group.push(items[j]);
+            j++;
+          }
+
+          // Determine block type
+          if (group.length === 1) {
+            blocks.push({ type: 'single', images: group, ratio: item.ratio });
+          } else if (group.length === 2) {
+            blocks.push({ type: 'pair', images: group, ratio: item.ratio });
+          } else if (group.length === 3 && item.ratio === '4:3') {
+            blocks.push({ type: 'triptych', images: group });
+          } else if (group.length === 3 && item.ratio === '1:1') {
+            blocks.push({ type: 'detail-grid', images: group });
+          } else {
+            // Fallback: split into singles
+            group.forEach(img => blocks.push({ type: 'single', images: [img], ratio: img.ratio }));
+          }
+
+          i = j;
+        }
+      }
+
+      return blocks;
+    }
+
+    // Render blocks
+    function renderBlocks() {
+      const container = document.getElementById('blocks-container');
+      container.innerHTML = '';
+
+      const blocks = groupIntoBlocks(contentItems);
+
+      blocks.forEach((block, blockIndex) => {
+        const blockEl = document.createElement('div');
+        blockEl.className = 'block';
+        blockEl.dataset.blockIndex = blockIndex;
+
+        if (block.type === 'text') {
+          blockEl.classList.add('block-text');
+          blockEl.innerHTML = `
+            <div class="drag-handle">⋮⋮</div>
+            <div class="block-controls">
+              <div class="control-btn" onclick="deleteBlock(${blockIndex})">×</div>
+            </div>
+            <div contenteditable="true" onblur="updateText(${blockIndex}, this.textContent)">${block.text}</div>
+          `;
+        } else if (block.type === 'single') {
+          blockEl.classList.add('block-single');
+          blockEl.dataset.ratio = block.ratio;
+          blockEl.innerHTML = `
+            <div class="drag-handle">⋮⋮</div>
+            <div class="block-controls">
+              <div class="control-btn" onclick="deleteBlock(${blockIndex})">×</div>
+            </div>
+            <div class="img-item">
+              <img src="${block.images[0].src}" alt="">
+              <div class="img-controls">
+                <div class="aspect-btn ${block.ratio === '1:1' ? 'active' : ''}" data-ratio="1:1" onclick="changeRatio(${blockIndex}, 0, '1:1')">□</div>
+                <div class="aspect-btn ${block.ratio === '4:3' ? 'active' : ''}" data-ratio="4:3" onclick="changeRatio(${blockIndex}, 0, '4:3')">▭</div>
+                <div class="aspect-btn ${block.ratio === '3:4' ? 'active' : ''}" data-ratio="3:4" onclick="changeRatio(${blockIndex}, 0, '3:4')">▯</div>
+                <div class="crop-btn">✂️</div>
+              </div>
+            </div>
+          `;
+        } else if (block.type === 'pair') {
+          blockEl.classList.add('block-pair');
+          blockEl.dataset.ratio = block.ratio;
+          blockEl.innerHTML = `
+            <div class="drag-handle">⋮⋮</div>
+            <div class="block-controls">
+              <div class="control-btn" onclick="deleteBlock(${blockIndex})">×</div>
+            </div>
+            ${block.images.map((img, idx) => `
+              <div class="img-item">
+                <img src="${img.src}" alt="">
+                <div class="img-controls">
+                  <div class="aspect-btn ${block.ratio === '1:1' ? 'active' : ''}" onclick="changeRatio(${blockIndex}, ${idx}, '1:1')">□</div>
+                  <div class="aspect-btn ${block.ratio === '4:3' ? 'active' : ''}" onclick="changeRatio(${blockIndex}, ${idx}, '4:3')">▭</div>
+                  <div class="aspect-btn ${block.ratio === '3:4' ? 'active' : ''}" onclick="changeRatio(${blockIndex}, ${idx}, '3:4')">▯</div>
+                  <div class="crop-btn">✂️</div>
+                </div>
+              </div>
+            `).join('')}
+          `;
+        } else if (block.type === 'triptych') {
+          blockEl.classList.add('block-triptych');
+          blockEl.innerHTML = `
+            <div class="drag-handle">⋮⋮</div>
+            <div class="block-controls">
+              <div class="control-btn" onclick="deleteBlock(${blockIndex})">×</div>
+            </div>
+            ${block.images.map((img, idx) => `
+              <div class="img-item">
+                <img src="${img.src}" alt="">
+                <div class="img-controls">
+                  <div class="aspect-btn" onclick="changeRatio(${blockIndex}, ${idx}, '1:1')">□</div>
+                  <div class="aspect-btn active" onclick="changeRatio(${blockIndex}, ${idx}, '4:3')">▭</div>
+                  <div class="aspect-btn" onclick="changeRatio(${blockIndex}, ${idx}, '3:4')">▯</div>
+                  <div class="crop-btn">✂️</div>
+                </div>
+              </div>
+            `).join('')}
+          `;
+        } else if (block.type === 'detail-grid') {
+          blockEl.classList.add('block-detail-grid');
+          blockEl.innerHTML = `
+            <div class="drag-handle">⋮⋮</div>
+            <div class="block-controls">
+              <div class="control-btn" onclick="deleteBlock(${blockIndex})">×</div>
+            </div>
+            ${block.images.map((img, idx) => `
+              <div class="img-item">
+                <img src="${img.src}" alt="">
+                <div class="img-controls">
+                  <div class="aspect-btn active" onclick="changeRatio(${blockIndex}, ${idx}, '1:1')">□</div>
+                  <div class="aspect-btn" onclick="changeRatio(${blockIndex}, ${idx}, '4:3')">▭</div>
+                  <div class="aspect-btn" onclick="changeRatio(${blockIndex}, ${idx}, '3:4')">▯</div>
+                  <div class="crop-btn">✂️</div>
+                </div>
+              </div>
+            `).join('')}
+          `;
+        }
+
+        container.appendChild(blockEl);
+      });
+
+      document.getElementById('block-count').textContent = `${blocks.length} blocks`;
+    }
+
+    // Change aspect ratio of an image
+    function changeRatio(blockIndex, imageIndex, newRatio) {
+      const blocks = groupIntoBlocks(contentItems);
+      const block = blocks[blockIndex];
+
+      // Find original index in contentItems
+      let count = 0;
+      for (let i = 0; i < blockIndex; i++) {
+        if (blocks[i].type === 'text') count++;
+        else count += blocks[i].images.length;
+      }
+      const originalIndex = count + imageIndex;
+
+      contentItems[originalIndex].ratio = newRatio;
+      renderBlocks();
+    }
+
+    // Delete block
+    function deleteBlock(blockIndex) {
+      const blocks = groupIntoBlocks(contentItems);
+      const block = blocks[blockIndex];
+
+      // Find original indices
+      let count = 0;
+      for (let i = 0; i < blockIndex; i++) {
+        if (blocks[i].type === 'text') count++;
+        else count += blocks[i].images.length;
+      }
+
+      const deleteCount = block.type === 'text' ? 1 : block.images.length;
+      contentItems.splice(count, deleteCount);
+      renderBlocks();
+    }
+
+    // Update text
+    function updateText(blockIndex, newText) {
+      const blocks = groupIntoBlocks(contentItems);
+
+      let count = 0;
+      for (let i = 0; i < blockIndex; i++) {
+        if (blocks[i].type === 'text') count++;
+        else count += blocks[i].images.length;
+      }
+
+      contentItems[count].text = newText;
+    }
+
+    // Initial render
+    renderBlocks();
+  </script>
+
+</body>
+</html>
