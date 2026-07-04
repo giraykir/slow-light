@@ -15,5 +15,6 @@ __pycache__/
 # Local environment
 .env
 .env.local
-_archive/backups/*.tar.gz
-_archive/backups/visual-journal-production/
+
+# Backups (keep local only, don't push to GitHub)
+_archive/backups/
