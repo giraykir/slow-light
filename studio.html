@@ -39,6 +39,7 @@
     </div>
 
     <div id="editing-banner" class="editing-banner is-hidden"></div>
+    <div id="inbox-banner" class="editing-banner inbox-banner is-hidden"></div>
 
     <!-- ============================ JOURNAL ============================ -->
     <form id="journal-form" class="composer doc" autocomplete="off">
@@ -101,7 +102,8 @@
       <div class="arrange-header">
         <button id="back-to-upload" type="button" class="s-btn s-btn-ghost">← Back to Upload</button>
         <h2 class="arrange-title">Arrange & Edit</h2>
-        <div></div>
+        <input id="arrange-title-input" class="arrange-title-input" type="text"
+               placeholder="Name this post…" aria-label="Post title" />
       </div>
 
       <div class="arrange-container">
