@@ -241,7 +241,10 @@ function renderBlock(b) {
       return `<figure class="b-detail-grid" data-count="${b.images.length}">${b.images.map((i) => `<span class="cell">${imgTag(i.src, i.alt, "", { zoom: true, crop: i.crop })}</span>`).join("")}${cap(b)}</figure>`;
 
     case "text_note_short":
-      return `<p class="b-note">${esc(b.text)}</p>`;
+      // A short line reads best centred and narrow, like a pull quote. A real
+      // paragraph in that same 34ch column turns into a tall thin ribbon, so
+      // give it the width of the photos instead.
+      return `<p class="b-note${(b.text || "").length > 110 ? " is-long" : ""}">${esc(b.text)}</p>`;
 
     case "divider":
       return `<hr class="b-divider" />`;
