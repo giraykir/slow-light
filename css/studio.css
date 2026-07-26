@@ -411,8 +411,20 @@ textarea.doc-intro {
   position: relative;
   display: flex;
   flex-direction: column;
+  /* Fallback; sizeArrangeView() replaces this with the exact space left over,
+     so banners appearing above don't eat into the editing area. */
   height: calc(100vh - 180px);
 }
+
+/* While arranging, give the canvas the whole screen: drop the page's bottom
+   padding and the help block so the action bar rests at the very bottom, and
+   tighten the surrounding chrome so the space goes to the photos instead. */
+body.arranging .studio-main { padding-top: .8rem; padding-bottom: 0; }
+body.arranging .help { display: none; }
+body.arranging .action-bar { margin-top: 0; }
+body.arranging .mode-tabs { margin-bottom: .6rem; }
+body.arranging .arrange-header { padding: .7rem 1.5rem; }
+body.arranging .preview-panel { padding: 1.25rem 2rem; }
 
 .arrange-header {
   display: grid;

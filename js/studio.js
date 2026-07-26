@@ -192,8 +192,9 @@ async function checkInbox() {
   } catch (_) { return; }
   const banner = $("#inbox-banner");
   if (!banner) return;
-  if (!files.length) { banner.classList.add("is-hidden"); return; }
+  if (!files.length) { banner.classList.add("is-hidden"); sizeArrangeView(); return; }
   banner.classList.remove("is-hidden");
+  sizeArrangeView(); // the banner changes how much room is left below it
   banner.innerHTML =
     `📸 <strong>${files.length}</strong> photo${files.length === 1 ? "" : "s"} from Lightroom ` +
     `<span class="inbox-actions">` +
@@ -1319,9 +1320,13 @@ async function goToStep(stepNum) {
   if (stepNum === 1) {
     $("#journal-form").classList.remove("is-hidden");
     $("#arrange-view").classList.add("is-hidden");
+    document.body.classList.remove("arranging");
+    $("#arrange-view").style.height = "";
   } else if (stepNum === 2) {
     $("#journal-form").classList.add("is-hidden");
     $("#arrange-view").classList.remove("is-hidden");
+    document.body.classList.add("arranging");
+    window.scrollTo({ top: 0, behavior: "instant" });
 
     // Show spinner
     $("#arrange-spinner").classList.remove("is-hidden");
@@ -1344,10 +1349,22 @@ async function goToStep(stepNum) {
     // re-check Publish — otherwise a missing title silently disables the button.
     syncArrangeTitle();
     refreshPublishEnabled();
+    sizeArrangeView();
   }
 }
 
-/* Keep the Step 2 header title in step with the Step 1 field (same value). */
+/* Give the arrange canvas exactly the space left between whatever sits above it
+   and the action bar, so the buttons land at the bottom of the screen and the
+   editing area gets the rest. A fixed height can't do this — the tabs, the
+   editing banner and the Lightroom banner all change how much room is left. */
+function sizeArrangeView() {
+  const view = $("#arrange-view");
+  if (!view || state.step !== 2 || view.classList.contains("is-hidden")) return;
+  const top = view.getBoundingClientRect().top + window.scrollY;
+  const bar = $(".action-bar")?.offsetHeight || 0;
+  const available = window.innerHeight - top - bar;
+  view.style.height = Math.max(420, available) + "px";
+}
 function syncArrangeTitle() {
   const src = $("#j-title");
   const mirror = $("#arrange-title-input");
@@ -2001,6 +2018,9 @@ function init() {
   checkSaveServer();
   checkInbox();
   refreshPublishEnabled();
+
+  // Keep the canvas filling the screen as the window (or what's above it) changes.
+  window.addEventListener("resize", sizeArrangeView);
 }
 
 init();
