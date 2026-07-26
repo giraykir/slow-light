@@ -227,13 +227,15 @@ async function pullInbox(files) {
   setStatus(`${loaded.length} photo${loaded.length === 1 ? "" : "s"} added — arrange and publish. The inbox clears itself after you publish.`, "ok");
 }
 
-async function consumeInbox(names) {
+/* Clear the inbox. Pass a post title to file the originals into "post contents"
+   instead of deleting them (that's what publishing does); Discard passes none. */
+async function consumeInbox(names, title) {
   if (!names || !names.length) return;
   try {
     await fetch("/api/inbox/consume", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ names }),
+      body: JSON.stringify({ names, title: title || "" }),
     });
   } catch (_) { /* non-fatal — files just stay in the inbox */ }
 }
@@ -1008,7 +1010,7 @@ async function publish() {
     if (res.ok) {
       setStatus("");
       if (wasEdit) exitEditMode();
-      await consumeInbox(inboxPending); // clear pulled-in Lightroom exports
+      await consumeInbox(inboxPending, entry.title); // file the originals under the post title
       inboxPending = [];
       showDone(entry, slug, files, true, wasEdit);
       return;

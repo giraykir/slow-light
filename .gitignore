@@ -21,3 +21,7 @@ _archive/backups/
 
 # Lightroom inbox (local export drop — pulled into posts by the Studio)
 inbox/
+
+# Original exports kept per post as a local backup (Syncthing carries them
+# between Macs; they are not website assets)
+post contents/

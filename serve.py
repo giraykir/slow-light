@@ -15,6 +15,7 @@ GET  /api/health   -> { ok: true }   (Studio uses this to confirm it's running)
 import base64
 import json
 import os
+import re
 import shutil
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -26,6 +27,11 @@ CONTENT = os.path.join(ROOT, "content.json")
 # the Studio offers them as a ready-to-arrange draft. Gitignored — never deployed.
 INBOX = os.path.join(ROOT, "inbox")
 INBOX_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
+# Publishing files them here as "<n>.<Post title>/" with their original names,
+# so the full-size exports are kept even though the site only uses some of them.
+# Gitignored: these are personal backups, not website assets.
+ARCHIVE = os.path.join(ROOT, "post contents")
 
 
 def safe_join(rel):
@@ -111,21 +117,55 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(500, {"error": str(e)})
 
     def _handle_inbox_consume(self):
-        """Remove inbox files after they've been pulled into a published post."""
+        """Clear inbox files once a post has used them.
+
+        With a `title` (publishing) the originals are filed into the archive so
+        they can be recovered later. Without one (Discard) they're deleted.
+        """
         try:
-            names = self._body().get("names", [])
-            removed = 0
+            body = self._body()
+            names = [n for n in body.get("names", []) if os.path.basename(n) == n]
+            title = (body.get("title") or "").strip()
+            dest = None  # created lazily, so nothing to move leaves no empty folder
+
+            moved = removed = 0
             for name in names:
-                # basenames only — no paths, no escaping the inbox
-                if os.path.basename(name) != name:
-                    continue
                 full = os.path.join(INBOX, name)
-                if os.path.isfile(full):
+                if not os.path.isfile(full):
+                    continue
+                if title:
+                    if dest is None:
+                        dest = self._archive_dir(title)
+                    target = os.path.join(dest, name)
+                    stem, ext = os.path.splitext(name)
+                    i = 2
+                    while os.path.exists(target):  # never overwrite a backup
+                        target = os.path.join(dest, "%s-%d%s" % (stem, i, ext))
+                        i += 1
+                    shutil.move(full, target)
+                    moved += 1
+                else:
                     os.remove(full)
                     removed += 1
-            return self._json(200, {"ok": True, "removed": removed})
+            return self._json(200, {"ok": True, "moved": moved, "removed": removed,
+                                    "archive": os.path.basename(dest) if dest else None})
         except Exception as e:  # noqa: BLE001
             return self._json(500, {"error": str(e)})
+
+    @staticmethod
+    def _archive_dir(title):
+        """Next numbered folder for a post, matching the existing '1.Title' style."""
+        os.makedirs(ARCHIVE, exist_ok=True)
+        highest = 0
+        for entry in os.listdir(ARCHIVE):
+            if os.path.isdir(os.path.join(ARCHIVE, entry)):
+                head = entry.split(".", 1)[0]
+                if head.isdigit():
+                    highest = max(highest, int(head))
+        safe = re.sub(r'[\\/:*?"<>|]', "-", title).strip() or "Untitled"
+        path = os.path.join(ARCHIVE, "%d.%s" % (highest + 1, safe))
+        os.makedirs(path, exist_ok=True)
+        return path
 
     def _body(self):
         length = int(self.headers.get("Content-Length", 0))
