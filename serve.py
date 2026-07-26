@@ -22,6 +22,11 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content.json")
 
+# Lightroom inbox: export your picks here (one saved preset in Lightroom) and
+# the Studio offers them as a ready-to-arrange draft. Gitignored — never deployed.
+INBOX = os.path.join(ROOT, "inbox")
+INBOX_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
 
 def safe_join(rel):
     """Resolve a project-relative path, refusing anything that escapes ROOT."""
@@ -75,8 +80,11 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path.rstrip("/") == "/api/health":
+        route = self.path.rstrip("/").split("?", 1)[0]
+        if route == "/api/health":
             return self._json(200, {"ok": True})
+        if route == "/api/inbox":
+            return self._handle_inbox_list()
         return super().do_GET()
 
     def do_POST(self):
@@ -85,7 +93,39 @@ class Handler(SimpleHTTPRequestHandler):
             return self._handle_publish()
         if route == "/api/delete":
             return self._handle_delete()
+        if route == "/api/inbox/consume":
+            return self._handle_inbox_consume()
         return self._json(404, {"error": "not found"})
+
+    # ----- Lightroom inbox ---------------------------------------------------
+    def _handle_inbox_list(self):
+        try:
+            os.makedirs(INBOX, exist_ok=True)
+            files = []
+            for fn in sorted(os.listdir(INBOX)):
+                full = os.path.join(INBOX, fn)
+                if os.path.isfile(full) and fn.lower().endswith(INBOX_EXTS) and not fn.startswith("."):
+                    files.append({"name": fn, "size": os.path.getsize(full)})
+            return self._json(200, {"files": files})
+        except Exception as e:  # noqa: BLE001
+            return self._json(500, {"error": str(e)})
+
+    def _handle_inbox_consume(self):
+        """Remove inbox files after they've been pulled into a published post."""
+        try:
+            names = self._body().get("names", [])
+            removed = 0
+            for name in names:
+                # basenames only — no paths, no escaping the inbox
+                if os.path.basename(name) != name:
+                    continue
+                full = os.path.join(INBOX, name)
+                if os.path.isfile(full):
+                    os.remove(full)
+                    removed += 1
+            return self._json(200, {"ok": True, "removed": removed})
+        except Exception as e:  # noqa: BLE001
+            return self._json(500, {"error": str(e)})
 
     def _body(self):
         length = int(self.headers.get("Content-Length", 0))
@@ -193,8 +233,10 @@ class Server(ThreadingHTTPServer):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 4321
+    os.makedirs(INBOX, exist_ok=True)
     print("Visual Journal running →  http://localhost:%d" % port)
     print("  Site:    http://localhost:%d/index.html" % port)
     print("  Studio:  http://localhost:%d/studio.html" % port)
+    print("  Lightroom inbox: %s" % INBOX)
     print("Publishing from the Studio will save straight into this folder. Ctrl+C to stop.")
     Server(("127.0.0.1", port), Handler).serve_forever()

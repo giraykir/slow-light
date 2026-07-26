@@ -178,6 +178,66 @@ async function checkSaveServer() {
 }
 
 /* =============================================================================
+   LIGHTROOM INBOX — photos exported from Lightroom into inbox/ show up here
+   as a one-click draft. Consumed (deleted from inbox) after a successful publish.
+   ========================================================================== */
+let inboxPending = []; // names pulled into the current post, cleared on publish
+
+async function checkInbox() {
+  if (ONLINE) return; // inbox lives on this Mac; only meaningful via serve.py
+  let files = [];
+  try {
+    const res = await fetch("/api/inbox", { cache: "no-store" });
+    if (res.ok) files = (await res.json()).files || [];
+  } catch (_) { return; }
+  const banner = $("#inbox-banner");
+  if (!banner) return;
+  if (!files.length) { banner.classList.add("is-hidden"); return; }
+  banner.classList.remove("is-hidden");
+  banner.innerHTML =
+    `📸 <strong>${files.length}</strong> photo${files.length === 1 ? "" : "s"} from Lightroom ` +
+    `<span class="inbox-actions">` +
+    `<button type="button" id="inbox-add" class="s-btn s-btn-primary">Start a post with them</button>` +
+    `<button type="button" id="inbox-dismiss" class="s-btn s-btn-ghost" title="Delete them from the inbox">Discard</button>` +
+    `</span>`;
+  $("#inbox-add").onclick = () => pullInbox(files);
+  $("#inbox-dismiss").onclick = async () => {
+    if (!confirm(`Delete these ${files.length} exported photo${files.length === 1 ? "" : "s"} from the inbox? (Your Lightroom originals are untouched.)`)) return;
+    await consumeInbox(files.map((f) => f.name));
+    checkInbox();
+  };
+}
+
+async function pullInbox(files) {
+  setStatus(`Loading ${files.length} photo${files.length === 1 ? "" : "s"} from Lightroom…`);
+  const loaded = [];
+  for (const f of files) {
+    try {
+      const blob = await (await fetch(`/inbox/${encodeURIComponent(f.name)}`)).blob();
+      loaded.push(new File([blob], f.name, { type: blob.type || "image/jpeg" }));
+    } catch (_) { /* skip unreadable file */ }
+  }
+  if (!loaded.length) { setStatus("Couldn't read the inbox photos.", "err"); return; }
+  setMode("journal");
+  addPhotosBulk(loaded);
+  refreshContinueButton();
+  inboxPending = files.map((f) => f.name);
+  $("#inbox-banner").classList.add("is-hidden");
+  setStatus(`${loaded.length} photo${loaded.length === 1 ? "" : "s"} added — arrange and publish. The inbox clears itself after you publish.`, "ok");
+}
+
+async function consumeInbox(names) {
+  if (!names || !names.length) return;
+  try {
+    await fetch("/api/inbox/consume", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ names }),
+    });
+  } catch (_) { /* non-fatal — files just stay in the inbox */ }
+}
+
+/* =============================================================================
    STATE
    ========================================================================== */
 const state = {
@@ -947,6 +1007,8 @@ async function publish() {
     if (res.ok) {
       setStatus("");
       if (wasEdit) exitEditMode();
+      await consumeInbox(inboxPending); // clear pulled-in Lightroom exports
+      inboxPending = [];
       showDone(entry, slug, files, true, wasEdit);
       return;
     }
@@ -1917,6 +1979,7 @@ function init() {
 
   setMode("journal");
   checkSaveServer();
+  checkInbox();
   refreshPublishEnabled();
 }
 
