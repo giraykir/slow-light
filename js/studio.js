@@ -1339,7 +1339,19 @@ async function goToStep(stepNum) {
     renderArrangeView();
     $("#arrange-spinner").classList.add("is-hidden");
     $("#preview-content").style.opacity = "1";
+
+    // The Step 1 title field is hidden here, so mirror it into the header and
+    // re-check Publish — otherwise a missing title silently disables the button.
+    syncArrangeTitle();
+    refreshPublishEnabled();
   }
+}
+
+/* Keep the Step 2 header title in step with the Step 1 field (same value). */
+function syncArrangeTitle() {
+  const src = $("#j-title");
+  const mirror = $("#arrange-title-input");
+  if (src && mirror) mirror.value = src.value;
 }
 
 function needsConversion() {
@@ -1907,7 +1919,15 @@ function init() {
   $("#f-date").value = todayISO();
 
   // slug auto-fill (until edited)
-  $("#j-title").addEventListener("input", (e) => { if (!state.journal.slugTouched) $("#j-slug").value = slugify(e.target.value); refreshPublishEnabled(); });
+  $("#j-title").addEventListener("input", (e) => { if (!state.journal.slugTouched) $("#j-slug").value = slugify(e.target.value); syncArrangeTitle(); refreshPublishEnabled(); });
+
+  // Typing the title in Step 2 writes straight through to the real field.
+  $("#arrange-title-input").addEventListener("input", (e) => {
+    const src = $("#j-title");
+    src.value = e.target.value;
+    if (!state.journal.slugTouched) $("#j-slug").value = slugify(e.target.value);
+    refreshPublishEnabled();
+  });
   $("#j-slug").addEventListener("input", () => (state.journal.slugTouched = true));
   $("#f-title").addEventListener("input", (e) => { if (!state.film.slugTouched) $("#f-slug").value = slugify(e.target.value); refreshPublishEnabled(); });
   $("#f-slug").addEventListener("input", () => (state.film.slugTouched = true));

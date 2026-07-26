@@ -418,10 +418,12 @@ textarea.doc-intro {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  gap: 1rem;
   padding: 1.2rem 1.5rem;
   border-bottom: 1px solid var(--line);
   background: var(--bg-raised);
 }
+.arrange-header #back-to-upload { justify-self: start; }
 
 .arrange-title {
   font-family: var(--font-display);
@@ -430,6 +432,24 @@ textarea.doc-intro {
   margin: 0;
   text-align: center;
   color: var(--ink);
+}
+
+/* The post title also lives here in Step 2 — it's required to publish, and the
+   Step 1 field is hidden on this screen. Highlighted while still empty. */
+.arrange-title-input {
+  justify-self: end;
+  width: min(260px, 100%);
+  font-size: .88rem;
+  padding: .45rem .7rem;
+}
+.arrange-title-input:placeholder-shown {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+}
+@media (max-width: 700px) {
+  .arrange-header { grid-template-columns: auto 1fr; row-gap: .6rem; }
+  .arrange-header .arrange-title { display: none; }
+  .arrange-title-input { width: 100%; }
 }
 
 .arrange-container {
