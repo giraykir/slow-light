@@ -1,6 +1,141 @@
 {
   "journals": [
     {
+      "title": "Kyoto Wanderings",
+      "slug": "kyoto-wanderings",
+      "date": "2023-10-01",
+      "year": 2023,
+      "location_name": "Kyoto",
+      "entry_type": "photo",
+      "intro": "How can you not like it?",
+      "cover_image": "images/kyoto-wanderings/02-img-6257.jpg",
+      "tags": [
+        "Kyoto",
+        "memories"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/kyoto-wanderings/01-dji-0295.jpg",
+          "crop": {
+            "zoom": 1.7,
+            "offsetX": 5,
+            "offsetY": 28
+          }
+        },
+        {
+          "type": "text_note_short",
+          "text": "Kyoto has it all, history, culture, modernity, greenery."
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/kyoto-wanderings/02-img-6257.jpg",
+              "crop": {
+                "zoom": 2,
+                "offsetX": 9.5,
+                "offsetY": -1.5
+              }
+            },
+            {
+              "src": "images/kyoto-wanderings/03-dscf0776.jpg",
+              "crop": {
+                "zoom": 1.2,
+                "offsetX": 50,
+                "offsetY": 3
+              }
+            },
+            {
+              "src": "images/kyoto-wanderings/04-img-6216.jpg",
+              "crop": {
+                "zoom": 1.2,
+                "offsetX": -50,
+                "offsetY": -50
+              }
+            }
+          ]
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/kyoto-wanderings/05-img-6215.jpg",
+              "crop": {
+                "zoom": 1.1,
+                "offsetX": 50,
+                "offsetY": 9
+              }
+            },
+            {
+              "src": "images/kyoto-wanderings/06-img-6237.jpg",
+              "crop": {
+                "zoom": 1.2,
+                "offsetX": -20,
+                "offsetY": 50
+              }
+            },
+            {
+              "src": "images/kyoto-wanderings/07-img-6235.jpg",
+              "crop": {
+                "zoom": 1.1,
+                "offsetX": 50,
+                "offsetY": 50
+              }
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "There is something with Japanese streets. Maybe because there is no pavements, all the cables are out up."
+        },
+        {
+          "type": "image_single",
+          "src": "images/kyoto-wanderings/08-dji-0325.jpg"
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/kyoto-wanderings/09-img-6243.jpg",
+              "crop": {
+                "zoom": 1.3,
+                "offsetX": -0.5,
+                "offsetY": -13.5
+              }
+            },
+            {
+              "src": "images/kyoto-wanderings/10-img-6220.jpg",
+              "crop": {
+                "zoom": 1.3,
+                "offsetX": -3.5,
+                "offsetY": -28
+              }
+            },
+            {
+              "src": "images/kyoto-wanderings/11-7e97810b-74b7-433f-9a99-229be864af9e.jpg",
+              "crop": {
+                "zoom": 1.2,
+                "offsetX": 3.5,
+                "offsetY": -50
+              }
+            }
+          ]
+        },
+        {
+          "type": "image_single",
+          "src": "images/kyoto-wanderings/12-img-6247-jpg.jpg",
+          "crop": {
+            "zoom": 1.2,
+            "offsetX": -1,
+            "offsetY": -10
+          }
+        }
+      ]
+    },
+    {
       "title": "Fusimi Inari",
       "slug": "fusimi-inari",
       "date": "2023-10-01",
