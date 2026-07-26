@@ -1,6 +1,78 @@
 {
   "journals": [
     {
+      "title": "Kyoto Wanderings 2",
+      "slug": "kyoto-wanderings-2",
+      "date": "2023-10-01",
+      "year": 2023,
+      "location_name": "Kyoto Wanderings 2",
+      "entry_type": "photo",
+      "intro": null,
+      "cover_image": "images/kyoto-wanderings-2/02-img-6272.jpg",
+      "tags": [
+        "Kyoto"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/kyoto-wanderings-2/01-img-6280.jpg"
+        },
+        {
+          "type": "text_note_short",
+          "text": "Kyoto has a way of layering old and new without friction, Kyoto tower rises behind a centuries-old temple roof, while tangled power lines frame a wooden teahouse just steps away."
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/kyoto-wanderings-2/02-img-6272.jpg"
+            },
+            {
+              "src": "images/kyoto-wanderings-2/03-dscf0802.jpg"
+            },
+            {
+              "src": "images/kyoto-wanderings-2/04-img-6284.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "I loved how the city mixes eras so effortlessly; tangled power lines next to a wooden teahouse, a nut shop window beside a scooter idling on the curb."
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/kyoto-wanderings-2/05-img-6264.jpg"
+            },
+            {
+              "src": "images/kyoto-wanderings-2/06-img-6265-jpg.jpg"
+            },
+            {
+              "src": "images/kyoto-wanderings-2/07-img-6276.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "Ducking into the narrow lanes near Gion, I found myself slowing down, half-lost, half-just-looking."
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/kyoto-wanderings-2/08-img-6261-jpg.jpg"
+            },
+            {
+              "src": "images/kyoto-wanderings-2/09-img-6258-jpg.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "Kyoto Wanderings",
       "slug": "kyoto-wanderings",
       "date": "2023-10-01",
