@@ -543,6 +543,35 @@ img[data-focal-x][data-focal-y] {
   border-radius: 0;
 }
 
+/* Clipping box for cropped images — keeps the zoom inside its own cell so it
+   can't spill over neighbouring images or the text above. In auto-height cells
+   (pair, full) the box takes the image's natural height. */
+.crop-box {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+}
+.crop-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Cells that already fix an aspect ratio: fill them instead. */
+.b-triptych .crop-box,
+.b-detail-grid .cell .crop-box,
+.b-grid .cell .crop-box,
+.b-offset .crop-box {
+  height: 100%;
+}
+.b-triptych .crop-box img,
+.b-detail-grid .cell .crop-box img,
+.b-grid .cell .crop-box img,
+.b-offset .crop-box img {
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Triptych: crop to consistent 4:3 aspect ratio */
 .b-triptych > * {
   aspect-ratio: 4 / 3;

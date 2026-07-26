@@ -55,8 +55,20 @@ const place = (e) => [e.location_name, e.country].filter(Boolean).join(", ");
 function imgTag(src, alt = "", cls = "", { eager = false, zoom = false, crop = null } = {}) {
   if (!src) return "";
   const classes = cls ? `${cls}${zoom ? " zoomable" : ""}` : zoom ? "zoomable" : "";
-  const style = crop ? ` style="object-fit: cover; object-position: ${crop.offsetX}px ${crop.offsetY}px; transform: scale(${crop.zoom});"` : "";
-  return `<img src="${esc(src)}" alt="${esc(alt)}"${classes ? ` class="${classes}"` : ""}${style} loading="${eager ? "eager" : "lazy"}" decoding="async" />`;
+  const loading = ` loading="${eager ? "eager" : "lazy"}" decoding="async"`;
+  const img = (style = "") =>
+    `<img src="${esc(src)}" alt="${esc(alt)}"${classes ? ` class="${classes}"` : ""}${style}${loading} />`;
+
+  if (!crop) return img();
+
+  // Match how the Studio previews a crop: scale from a shifted origin, inside a
+  // box that clips. Without the clipping wrapper the scaled image overflows its
+  // cell and lands on top of neighbouring images and text.
+  const z = Number(crop.zoom) || 1;
+  const ox = 50 + (Number(crop.offsetX) || 0);
+  const oy = 50 + (Number(crop.offsetY) || 0);
+  const style = ` style="transform: scale(${z}); transform-origin: ${ox}% ${oy}%;"`;
+  return `<span class="crop-box">${img(style)}</span>`;
 }
 
 /* =============================================================================
