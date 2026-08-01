@@ -1,6 +1,121 @@
 {
   "journals": [
     {
+      "title": "Kyoto 3",
+      "slug": "kyoto-3",
+      "date": "2023-02-10",
+      "year": 2023,
+      "location_name": "Kyoto",
+      "entry_type": "photo",
+      "intro": "The kind of trip where every turn feels like a scene you want to remember.",
+      "cover_image": "images/kyoto-3/02-img-6347.jpg",
+      "tags": [
+        "Kyoto",
+        "Japan"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/kyoto-3/01-dji-0398.jpg"
+        },
+        {
+          "type": "text_note_short",
+          "text": "I spent most of the day walking slowly, looking up, and letting the place settle in."
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/kyoto-3/02-img-6347.jpg"
+            },
+            {
+              "src": "images/kyoto-3/03-dji-0409.jpg"
+            }
+          ]
+        },
+        {
+          "type": "image_single",
+          "src": "images/kyoto-3/04-img-6336.jpg"
+        },
+        {
+          "type": "image_single",
+          "src": "images/kyoto-3/05-dji-0400-2.jpg"
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/kyoto-3/06-dscf0884.jpg"
+            },
+            {
+              "src": "images/kyoto-3/07-dscf0976.jpg"
+            },
+            {
+              "src": "images/kyoto-3/08-dscf1125.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "A quiet morning turned into a day of wandering, watching, and taking it all in."
+        },
+        {
+          "type": "image_single",
+          "src": "images/kyoto-3/09-img-6360.jpg"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/kyoto-3/10-img-6323.jpg"
+            },
+            {
+              "src": "images/kyoto-3/11-img-6443.jpg"
+            }
+          ]
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/kyoto-3/12-img-6497.jpg"
+            },
+            {
+              "src": "images/kyoto-3/13-img-6492.jpg"
+            },
+            {
+              "src": "images/kyoto-3/14-img-6494.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "1001 Buddas: In Otagi Nenbutsu-ji, rows of mossy stone faces made the forest feel quiet, strange, and oddly playful."
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/kyoto-3/15-img-6506.jpg"
+            },
+            {
+              "src": "images/kyoto-3/16-img-6500.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "Golden reflections, still water, and the kind of silence that makes you slow down.At Kinkaku-ji, the gold pavilion sat perfectly still above the pond, with its reflection looking almost too clean to be real."
+        },
+        {
+          "type": "image_single",
+          "src": "images/kyoto-3/17-img-6553.jpg"
+        }
+      ]
+    },
+    {
       "title": "Kyoto Wanderings 2",
       "slug": "kyoto-wanderings-2",
       "date": "2023-10-01",
