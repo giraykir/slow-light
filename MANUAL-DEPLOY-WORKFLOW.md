@@ -18,7 +18,7 @@ If the double-click scripts aren't working, or you prefer to do things manually,
 
 ### Start Studio
 1. Open Finder
-2. Navigate to: `ObsidianVault/NAS/4.Creative Projects/visual-journal/`
+2. Navigate to: `ObsidianVault/NAS/4.Creative Projects/Aslowlight_visual journey/`
 3. **Double-click:** `Start Studio.command`
 4. Studio opens in your browser automatically
 5. Create/edit journals, click Publish
@@ -45,7 +45,7 @@ If you prefer typing commands or the scripts aren't working:
 
 **Type these commands:**
 ```bash
-cd "/Users/Giray.Kirmizi/ObsidianVault/NAS/4.Creative Projects/visual-journal"
+cd "/Users/giraykirmizi/ObsidianVault/NAS/4.Creative Projects/Aslowlight_visual journey"
 python3 serve.py
 ```
 
@@ -143,7 +143,7 @@ To github.com:username/visual-journal.git
 
 ```bash
 # 1. Start Studio
-cd "/Users/Giray.Kirmizi/ObsidianVault/NAS/4.Creative Projects/visual-journal"
+cd "/Users/giraykirmizi/ObsidianVault/NAS/4.Creative Projects/Aslowlight_visual journey"
 python3 serve.py
 
 # 2. Create journal in browser
@@ -178,7 +178,7 @@ xcode-select --install
 ### "fatal: not a git repository"
 **Fix:** Initialize Git (first time only)
 ```bash
-cd "/Users/Giray.Kirmizi/ObsidianVault/NAS/4.Creative Projects/visual-journal"
+cd "/Users/giraykirmizi/ObsidianVault/NAS/4.Creative Projects/Aslowlight_visual journey"
 git init
 git remote add origin https://github.com/YOUR-USERNAME/visual-journal.git
 git branch -M main
@@ -280,7 +280,7 @@ Or refer to the git safety skill:
 ```bash
 # Edit photos in Photoshop/Lightroom
 # Then:
-cd "/Users/Giray.Kirmizi/ObsidianVault/NAS/4.Creative Projects/visual-journal"
+cd "/Users/giraykirmizi/ObsidianVault/NAS/4.Creative Projects/Aslowlight_visual journey"
 python3 serve.py
 # → Create journal in Studio
 # Ctrl+C when done
