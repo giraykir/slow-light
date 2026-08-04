@@ -1,9 +1,204 @@
 {
   "journals": [
     {
+      "title": "Hiking in Gran Canary",
+      "slug": "hiking-in-gran-canary",
+      "date": "2025-01-17",
+      "year": 2025,
+      "location_name": "Gran Canaria",
+      "entry_type": "photo",
+      "intro": "Climbing up the mountains, exploring old Spanish towns",
+      "cover_image": "images/hiking-in-gran-canary/02-dscf0800.jpg",
+      "tags": [
+        "Gran Canaria",
+        "hiking"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/hiking-in-gran-canary/01-dscf0805.jpg"
+        },
+        {
+          "type": "text_note_short",
+          "text": "We drive through the inner area of the island. Very quickly we start climbing up and down."
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/hiking-in-gran-canary/02-dscf0800.jpg",
+              "crop": {
+                "zoom": 1.2,
+                "offsetX": 50,
+                "offsetY": 13.5
+              }
+            },
+            {
+              "src": "images/hiking-in-gran-canary/03-dscf0814.jpg",
+              "crop": {
+                "zoom": 1.6,
+                "offsetX": -50,
+                "offsetY": 26.5
+              }
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "There are many hiking routes in the island with many different difficulty levels. We have picked the easier one, although at times it was a bit scary."
+        },
+        {
+          "type": "image_single",
+          "src": "images/hiking-in-gran-canary/04-dscf0823.jpg"
+        },
+        {
+          "type": "image_triptych",
+          "images": [
+            {
+              "src": "images/hiking-in-gran-canary/05-dscf0843.jpg"
+            },
+            {
+              "src": "images/hiking-in-gran-canary/06-dscf0842.jpg"
+            },
+            {
+              "src": "images/hiking-in-gran-canary/07-dscf0845.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "There are many small historical Spanish towns worth visiting. If you are bored with sun - sea - beach, you should visit these towns. They are the secret gem of Gran Canaria."
+        },
+        {
+          "type": "image_single",
+          "src": "images/hiking-in-gran-canary/08-dscf0855.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Maspalomas",
+      "slug": "maspalomas",
+      "date": "2025-01-15",
+      "year": 2025,
+      "location_name": "Maspalomas",
+      "entry_type": "photo",
+      "intro": "A tropical sunshine in winter",
+      "cover_image": "images/maspalomas/02-dscf0865.jpg",
+      "tags": [
+        "Gran Canaria",
+        "long weekend"
+      ],
+      "featured": false,
+      "published": true,
+      "media_blocks": [
+        {
+          "type": "image_single",
+          "src": "images/maspalomas/01-dscf0792.jpg"
+        },
+        {
+          "type": "text_note_short",
+          "text": "It is a new concept for me going to summer holiday during winter. It is possible in Canary Islands without getting out of EU, very convenient."
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/maspalomas/02-dscf0865.jpg"
+            },
+            {
+              "src": "images/maspalomas/03-dscf0868.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "Although Maspalomas is an artifical town build for tourism in the 80ies, it has its own charm. Chessy but everything is \"good enough\"."
+        },
+        {
+          "type": "image_single",
+          "src": "images/maspalomas/04-dscf0856.jpg"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/maspalomas/05-dscf0867.jpg"
+            },
+            {
+              "src": "images/maspalomas/06-dscf0870.jpg"
+            }
+          ]
+        },
+        {
+          "type": "image_single",
+          "src": "images/maspalomas/07-dscf0871.jpg"
+        },
+        {
+          "type": "text_note_short",
+          "text": "Many hotels, resorts, summer apartments are here. Mostly, retires from Nordic countries and gay travellers."
+        },
+        {
+          "type": "image_single",
+          "src": "images/maspalomas/08-dscf0872.jpg"
+        },
+        {
+          "type": "text_note_short",
+          "text": "The sun hits here different than in the Netherlands. Colours, nature reminds you that you are far from home."
+        },
+        {
+          "type": "image_single",
+          "src": "images/maspalomas/09-dscf0876.jpg"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/maspalomas/10-dscf0878.jpg"
+            },
+            {
+              "src": "images/maspalomas/11-dscf0896.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "It was the first time experiencing dunes. Hard to walk and distances are warped. At some point, it makes you feel like in the middle of nowhere in a desert."
+        },
+        {
+          "type": "image_single",
+          "src": "images/maspalomas/12-dscf0910.jpg"
+        },
+        {
+          "type": "image_pair",
+          "images": [
+            {
+              "src": "images/maspalomas/13-dscf0928.jpg"
+            },
+            {
+              "src": "images/maspalomas/14-dscf0931.jpg"
+            }
+          ]
+        },
+        {
+          "type": "text_note_short",
+          "text": "Can you live in this town? Far from the mainland, but it is so charming maybe that can compansate?"
+        },
+        {
+          "type": "image_single",
+          "src": "images/maspalomas/15-dscf0935.jpg"
+        },
+        {
+          "type": "text_note_short",
+          "text": "What is here not to love?"
+        }
+      ]
+    },
+    {
       "title": "Kyoto 3",
       "slug": "kyoto-3",
-      "date": "2023-02-10",
+      "date": "2023-10-02",
       "year": 2023,
       "location_name": "Kyoto",
       "entry_type": "photo",
@@ -17,7 +212,7 @@
       "published": true,
       "media_blocks": [
         {
-          "type": "image_single",
+          "type": "image_full",
           "src": "images/kyoto-3/01-dji-0398.jpg"
         },
         {
@@ -36,11 +231,11 @@
           ]
         },
         {
-          "type": "image_single",
+          "type": "image_full",
           "src": "images/kyoto-3/04-img-6336.jpg"
         },
         {
-          "type": "image_single",
+          "type": "image_full",
           "src": "images/kyoto-3/05-dji-0400-2.jpg"
         },
         {
@@ -62,7 +257,7 @@
           "text": "A quiet morning turned into a day of wandering, watching, and taking it all in."
         },
         {
-          "type": "image_single",
+          "type": "image_full",
           "src": "images/kyoto-3/09-img-6360.jpg"
         },
         {
@@ -110,7 +305,7 @@
           "text": "Golden reflections, still water, and the kind of silence that makes you slow down.At Kinkaku-ji, the gold pavilion sat perfectly still above the pond, with its reflection looking almost too clean to be real."
         },
         {
-          "type": "image_single",
+          "type": "image_full",
           "src": "images/kyoto-3/17-img-6553.jpg"
         }
       ]
