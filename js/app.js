@@ -4,7 +4,11 @@
    Film detail, About. Plus theme toggle, lazy reveal, and a keyboard lightbox.
    No framework, no build step.
    ========================================================================== */
-import { SITE, JOURNALS, FILMS } from "./content.js";
+/* Carry this file's ?v= through to content.js, so a publish refreshes the site
+   config too. Netlify caches /js/* for four hours regardless of our headers,
+   and the version in the URL is the only thing that reliably defeats that. */
+const ASSET_V = new URL(import.meta.url).search;
+const { SITE, JOURNALS, FILMS } = await import("./content.js" + ASSET_V);
 
 /* ----- tiny DOM helpers ---------------------------------------------------- */
 const $ = (sel, root = document) => root.querySelector(sel);

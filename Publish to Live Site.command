@@ -50,6 +50,12 @@ echo ""
 echo "🚀 Publishing to live site..."
 echo ""
 
+# Stamp a fresh version on the stylesheet/script links. Netlify caches /js/ and
+# /css/ for four hours whatever our headers say, so without this a visitor can
+# keep seeing the old design or an old post list after a publish.
+STAMP=$(date +%Y%m%d%H%M%S)
+sed -i '' -E "s/(css\/[a-z]+\.css|js\/[a-z]+\.js)\?v=[0-9]+/\1?v=$STAMP/g" index.html studio.html
+
 # Add all changes
 git add .
 
