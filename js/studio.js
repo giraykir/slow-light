@@ -1010,8 +1010,13 @@ async function publish() {
     if (res.ok) {
       setStatus("");
       if (wasEdit) exitEditMode();
-      await consumeInbox(inboxPending, entry.title); // file the originals under the post title
-      inboxPending = [];
+      // Only clear the inbox photos this post actually used. Anything still
+      // waiting stays put — otherwise saving an edit to an unrelated post would
+      // sweep away a batch you were only part way through arranging.
+      const usedNames = new Set(files.map((f) => f.file && f.file.name).filter(Boolean));
+      const consumed = inboxPending.filter((n) => usedNames.has(n));
+      await consumeInbox(consumed, entry.title);
+      inboxPending = inboxPending.filter((n) => !usedNames.has(n));
       showDone(entry, slug, files, true, wasEdit);
       return;
     }
@@ -1221,6 +1226,23 @@ function blockFromMedia(mb) {
 }
 
 function loadEntryIntoEditor(e, coll) {
+  // Opening a post replaces whatever is on the canvas. Say so first, rather
+  // than silently throwing away photos someone was in the middle of arranging.
+  const draftPhotos = state.journal.blocks
+    .filter((b) => b.kind === "images")
+    .reduce((n, b) => n + b.files.filter(isFileItem).length, 0);
+  if (!editing && draftPhotos > 0) {
+    const ok = confirm(
+      `You have ${draftPhotos} photo${draftPhotos === 1 ? "" : "s"} in an unsaved post.\n\n` +
+      `Opening "${e.title || e.slug}" will clear them from the editor. ` +
+      `They stay in your Lightroom inbox, so you can start again from the banner.\n\nOpen anyway?`
+    );
+    if (!ok) return;
+  }
+  // Those photos belong to the draft being abandoned, not to the post being
+  // opened — let go of them so publishing this one can't consume them.
+  inboxPending = [];
+
   if (coll === "films") {
     $("#f-title").value = e.title || "";
     state.film.slugTouched = true;
